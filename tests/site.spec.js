@@ -191,7 +191,7 @@ test("All platforms use owner-confirmed URLs", async ({ page }) => {
     await page.goto("/");
   }
   await expect(page.locator('[data-download="appimage"] code')).toHaveText(
-    "bb0a42d8a575c459832e10da23c87556b874f28bcfa8eaa5a54c725b3f47ac6a",
+    "36107ef7848c909c0b3f8118e86f650a95206b105d6464ff306a5bff6dabd4cb",
   );
 });
 

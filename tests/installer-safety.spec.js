@@ -13,10 +13,10 @@ for (const lang of ["pt", "en"])
       await expect(section).toBeVisible();
       await section.locator("summary").click();
       await expect(section).toContainText(
-        "Get-FileHash -LiteralPath '.\\SimLab-1.0.2-setup.exe' -Algorithm SHA256",
+        "Get-FileHash -LiteralPath '.\\SimLab-1.0.3-setup.exe' -Algorithm SHA256",
       );
       await expect(section).toContainText(
-        "77dd19fe36c392bdf7cb8c1de8a4268d8a888db04edfe79ec9ca86e9403a46cc",
+        "126f271325e20a47718e934094178c14ea2aea1211ba40a177ea46e0da23a7cb",
       );
       await expect(section).toContainText(
         lang === "pt" ? "não segurança" : "not safety",
@@ -45,10 +45,12 @@ test("safety illustration stays English and respects reduced motion across site 
   );
   const before = await page.locator("#safety-video source").getAttribute("src");
   await page.locator("#language").click();
-  await expect(page.locator("#windows-safety")).toContainText("Download for Windows");
-  expect(
-    await page.locator("#safety-video source").getAttribute("src"),
-  ).toBe(before);
+  await expect(page.locator("#windows-safety")).toContainText(
+    "Download for Windows",
+  );
+  expect(await page.locator("#safety-video source").getAttribute("src")).toBe(
+    before,
+  );
   expect(before).toContain("install-guide-en-light-v5.mp4");
   await page.locator("#windows-safety").scrollIntoViewIfNeeded();
   expect(await page.locator("#safety-video").evaluate((v) => v.paused)).toBe(

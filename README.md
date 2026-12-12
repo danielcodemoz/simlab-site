@@ -22,7 +22,7 @@ The owner reports that `novo-site` serves the committed `dist/` directory withou
 
 ## Public downloads
 
-Windows installer and portable downloads now use the public server URLs in `downloads.json`. Daniel confirmed HTTP 200, exact file sizes and SHA256 matches from the server on 2026-11-17 and explicitly authorised activation/merge. This environment did not independently download the binaries because its network proxy blocks the domain. Verification provenance is recorded in the metadata and docs/VERIFICATION.md. Linux AppImage remains `preparing` with a disabled control and no public URL. No executables or credentials are stored in this repository.
+Windows setup and portable packages use version 1.0.3. The Linux AppImage uses version 1.0.3. Each download card uses the version, size and SHA-256 from the corresponding entry in `downloads.json`. Check the full HTTPS downloads before updating the site. No executables or credentials are stored in this repository.
 
 ## Real screenshots
 

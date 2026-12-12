@@ -1,31 +1,33 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "status": "available",
   "setup": {
-    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.2-setup.exe",
-    "filename": "SimLab-1.0.2-setup.exe",
-    "bytes": 79366420,
-    "sha256": "77dd19fe36c392bdf7cb8c1de8a4268d8a888db04edfe79ec9ca86e9403a46cc",
+    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.3-setup.exe",
+    "filename": "SimLab-1.0.3-setup.exe",
+    "bytes": 86653878,
+    "sha256": "126f271325e20a47718e934094178c14ea2aea1211ba40a177ea46e0da23a7cb",
     "status": "available",
     "verification": {
-      "source": "owner-server-confirmation",
-      "date": "2026-11-19",
+      "source": "https-download",
+      "date": "2026-12-12",
       "http_status": 200,
       "size_and_sha256_match": true
-    }
+    },
+    "version": "1.0.3"
   },
   "portable": {
-    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.2-portable.exe",
-    "filename": "SimLab-1.0.2-portable.exe",
-    "bytes": 79197482,
-    "sha256": "8106bbc3f44001bd58d94b36e17c2b060da20c19ee9863c43d9197a1dd48cf8b",
+    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.3-portable.exe",
+    "filename": "SimLab-1.0.3-portable.exe",
+    "bytes": 86484971,
+    "sha256": "a03a021dda338b4b06bf50fa8ff194839e2598a4d18590d45a637ce618d44662",
     "status": "available",
     "verification": {
-      "source": "owner-server-confirmation",
-      "date": "2026-11-19",
+      "source": "https-download",
+      "date": "2026-12-12",
       "http_status": 200,
       "size_and_sha256_match": true
-    }
+    },
+    "version": "1.0.3"
   },
   "appimage": {
     "status": "available",
@@ -38,6 +40,7 @@
       "date": "2026-11-19",
       "public_and_functional": true,
       "sha256_confirmed": true
-    }
+    },
+    "version": "1.0.2"
   }
 }

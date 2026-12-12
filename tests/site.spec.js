@@ -184,7 +184,11 @@ test("All platforms use owner-confirmed URLs", async ({ page }) => {
     const url =
       kind === "appimage"
         ? "https://simlab.danielpro.dev/downloads/SimLab-1.0.2.AppImage"
-        : `https://simlab.danielpro.dev/downloads/SimLab-1.0.2-${kind}.exe`;
+        : `https://simlab.danielpro.dev/downloads/SimLab-1.0.3-${kind}.exe`;
+    const version = kind === "appimage" ? "1.0.2" : "1.0.3";
+    await expect(
+      page.locator(`[data-download="${kind}"] .file-meta`),
+    ).toContainText(`v${version}`);
     await expect(link).toHaveAttribute("href", url);
     await expect(link).toHaveText("Transferir");
     // Verify browser navigation wiring without pretending this stub validates the server.

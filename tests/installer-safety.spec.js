@@ -45,10 +45,12 @@ test("safety illustration stays English and respects reduced motion across site 
   );
   const before = await page.locator("#safety-video source").getAttribute("src");
   await page.locator("#language").click();
-  await expect(page.locator("#windows-safety")).toContainText("Download for Windows");
-  expect(
-    await page.locator("#safety-video source").getAttribute("src"),
-  ).toBe(before);
+  await expect(page.locator("#windows-safety")).toContainText(
+    "Download for Windows",
+  );
+  expect(await page.locator("#safety-video source").getAttribute("src")).toBe(
+    before,
+  );
   expect(before).toContain("install-guide-en-light-v5.mp4");
   await page.locator("#windows-safety").scrollIntoViewIfNeeded();
   expect(await page.locator("#safety-video").evaluate((v) => v.paused)).toBe(

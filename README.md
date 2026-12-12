@@ -22,7 +22,7 @@ The owner reports that `novo-site` serves the committed `dist/` directory withou
 
 ## Public downloads
 
-Windows setup and portable packages use version 1.0.3. The Linux AppImage uses version 1.0.2. Each download card uses the version, size and SHA-256 from the corresponding entry in `downloads.json`. Check the full HTTPS downloads before updating the site. No executables or credentials are stored in this repository.
+Windows setup and portable packages use version 1.0.3. The Linux AppImage uses version 1.0.3. Each download card uses the version, size and SHA-256 from the corresponding entry in `downloads.json`. Check the full HTTPS downloads before updating the site. No executables or credentials are stored in this repository.
 
 ## Real screenshots
 

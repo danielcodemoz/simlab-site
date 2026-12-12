@@ -183,9 +183,9 @@ test("All platforms use owner-confirmed URLs", async ({ page }) => {
     const link = page.locator(`[data-download="${kind}"] .download-action`);
     const url =
       kind === "appimage"
-        ? "https://simlab.danielpro.dev/downloads/SimLab-1.0.2.AppImage"
+        ? "https://simlab.danielpro.dev/downloads/SimLab-1.0.3.AppImage"
         : `https://simlab.danielpro.dev/downloads/SimLab-1.0.3-${kind}.exe`;
-    const version = kind === "appimage" ? "1.0.2" : "1.0.3";
+    const version = "1.0.3";
     await expect(
       page.locator(`[data-download="${kind}"] .file-meta`),
     ).toContainText(`v${version}`);
@@ -204,7 +204,7 @@ test("All platforms use owner-confirmed URLs", async ({ page }) => {
     await page.goto("/");
   }
   await expect(page.locator('[data-download="appimage"] code')).toHaveText(
-    "36107ef7848c909c0b3f8118e86f650a95206b105d6464ff306a5bff6dabd4cb",
+    "d192ce33762607b725ae73cc8c4f1343804b26a35b07a9911615045e8cc066b5",
   );
 });
 

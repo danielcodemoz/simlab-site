@@ -31,16 +31,16 @@
   },
   "appimage": {
     "status": "available",
-    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.2.AppImage",
-    "filename": "SimLab-1.0.2.AppImage",
-    "bytes": 82998295,
-    "sha256": "36107ef7848c909c0b3f8118e86f650a95206b105d6464ff306a5bff6dabd4cb",
+    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.3.AppImage",
+    "filename": "SimLab-1.0.3.AppImage",
+    "bytes": 91720437,
+    "sha256": "d192ce33762607b725ae73cc8c4f1343804b26a35b07a9911615045e8cc066b5",
     "verification": {
-      "source": "owner-server-confirmation",
-      "date": "2026-11-19",
-      "public_and_functional": true,
-      "sha256_confirmed": true
+      "source": "https-download",
+      "date": "2026-12-12",
+      "http_status": 200,
+      "size_and_sha256_match": true
     },
-    "version": "1.0.2"
+    "version": "1.0.3"
   }
 }

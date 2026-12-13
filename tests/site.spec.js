@@ -68,6 +68,7 @@ test("catalogue, languages, persistent preference and FAQ", async ({
   await page.locator('[data-filter="all"]').click();
   await page.locator("#search").fill("  moleculas  ");
   await expect(page.locator(".result")).toHaveCount(1);
+  await expect(page.locator("#result-count")).toHaveText("1 experiência encontrada");
   await page.locator("#search").fill("");
   await page.locator("#language").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -283,7 +284,7 @@ for (const lang of ["pt", "en"]) {
   });
 }
 
-test("visible gallery advances every second, supports pause, and Studio autoplays silently", async ({
+test("visible gallery advances every six seconds, supports pause, and Studio autoplays silently", async ({
   page,
 }) => {
   await page.goto("/");
@@ -294,13 +295,13 @@ test("visible gallery advances every second, supports pause, and Studio autoplay
       .locator('[data-preview][aria-pressed="true"]')
       .getAttribute("data-preview");
   const initial = await selected();
-  await expect.poll(selected, { timeout: 3500 }).not.toBe(initial);
+  await expect.poll(selected, { timeout: 8000 }).not.toBe(initial);
   await page.locator("#gallery-motion").click();
   const paused = await selected();
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(6200);
   expect(await selected()).toBe(paused);
   await page.locator("#gallery-motion").click();
-  await expect.poll(selected, { timeout: 3500 }).not.toBe(paused);
+  await expect.poll(selected, { timeout: 8000 }).not.toBe(paused);
   const video = page.locator(".studio video");
   await video.scrollIntoViewIfNeeded();
   await expect
@@ -359,4 +360,17 @@ test("theme follows system changes until the visitor selects a theme", async ({
   await page.emulateMedia({ colorScheme: "light" });
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(root).toHaveAttribute("data-theme", "light");
+});
+
+test("pendulum changes period and can be reset without autoplay", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const period = page.locator("#period");
+  const initial = await period.innerText();
+  await page.locator("#rope").press("ArrowRight");
+  await expect(period).not.toHaveText(initial);
+  await page.locator("#reset").click();
+  await expect(period).toHaveText(initial);
+  await page.locator('[data-quick="physics"]').click();
+  await expect(page.locator('[data-filter="physics"]')).toHaveAttribute("aria-pressed", "true");
 });

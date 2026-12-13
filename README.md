@@ -1,6 +1,6 @@
 # Educare SimLab website
 
-Public presentation site for Daniel Marcos's Educare SimLab, intended for **https://simlab.danielpro.dev**. Static Vite + vanilla JavaScript/CSS. Portuguese (Mozambican/pre-1990 orthography) and English, using the application's Onest font, original mark, Lucide icons and colour palette.
+Public presentation site for Daniel Marcos's Educare SimLab, intended for **https://simlab.danielpro.dev**. Static Vite + vanilla JavaScript/CSS. Portuguese (Mozambican/pre-1990 orthography) and English, using local Inter and Playfair Display fonts, the original mark, and Lucide icons. The interactive pendulum runs in the browser. The searchable catalogue describes the desktop experiences.
 
 ## Develop and verify
 
@@ -16,7 +16,7 @@ npm run check
 
 ## Deploy to the requested server
 
-Run `npm ci && npm run build`; serve **dist/** as the static web root. Root index.html is a Vite entry point and must not be served directly in production. All fonts, scripts and images are local. No analytics or third-party runtime requests. Language preference alone is stored locally.
+Run `npm ci && npm run build`; serve **dist/** as the static web root. Root index.html is a Vite entry point and must not be served directly in production. All fonts, scripts and images are local. No analytics or third-party runtime requests. Language and theme preferences are stored locally.
 
 The owner reports that `novo-site` serves the committed `dist/` directory without building. The repository now contains `danielpro-site.json` with subdomain `simlab`; this establishes the requested destination but does not independently verify the server document root. The owner-added `auto-merge-codex` workflow automatically marks matching draft PRs ready and merges them. A push to this PR can therefore publish through the reported server synchronisation. `dist/` is committed for the reported server contract; regenerate it with every source change. Server-side configuration remains unverified from this environment. See [verified evidence and blockers](docs/VERIFICATION.md).
 

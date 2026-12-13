@@ -1,4 +1,3 @@
-import "@fontsource-variable/onest";
 import "./style.css";
 import {
   Clock,
@@ -71,7 +70,7 @@ function platformIcon(key) {
 }
 function setupMotion() {
   motionCleanup();
-  const gallery = document.querySelector(".preview-grid");
+  const gallery = document.querySelector(".preview-main");
   const toggle = document.querySelector("#gallery-motion");
   if (!gallery || !toggle) return;
   let visible = false;
@@ -129,7 +128,7 @@ function setupMotion() {
       (b) => b.getAttribute("aria-pressed") === "true",
     );
     buttons[(index + 1) % buttons.length].onclick();
-  }, 1000);
+  }, 6000);
   const video = document.querySelector(".studio video");
   let videoVisible = false;
   let autoPausing = false;
@@ -321,35 +320,128 @@ function renderDownloads() {
         : key === "appimage"
           ? t("AppImage em preparação", "AppImage in preparation")
           : t("Transferência ainda indisponível", "Download not yet available");
-      return `<article class="platform-card ${key}" data-download="${key}"><div class="platform-top"><span class="platform-icon">${platformIcon(key)}</span><span class="format-tag">${extension}</span></div><div class="availability">${icon(ready ? "shield-check" : "clock")} ${status}</div><h3>${title}</h3><p class="download-lead">${lead}</p><p class="download-detail">${detail}</p><div class="file-meta">${file.bytes ? `<span>v${escapeHtml(file.version ?? downloads.version)}</span><span>${new Intl.NumberFormat(lang === "pt" ? "pt-MZ" : "en", { maximumFractionDigits: 1 }).format(file.bytes / 1e6)} MB</span>` : `<span>v${escapeHtml(file.version ?? downloads.version)}</span>`}</div>${ready ? `<a class="download-action" href="${escapeHtml(url)}">${icon("download")} ${label}</a>` : `<button class="download-action" disabled>${icon("clock")} ${label}</button>`}${file.sha256 ? `<details class="file-verification"><summary>${t("Detalhes do ficheiro e SHA256", "File details and SHA256")}</summary><p>${escapeHtml(file.filename)}</p><code>${escapeHtml(file.sha256)}</code><small>${t("SHA256 de referência, para comparares com o ficheiro transferido.", "Reference SHA256, for comparison with your downloaded file.")}</small></details>` : `<p class="linux-note">${t("Não há download Linux disponível nesta página.", "No Linux download is available on this page.")}</p>`}</article>`;
+      return `<article class="platform-card ${key}" data-download="${key}"><div class="platform-top"><span class="platform-icon">${platformIcon(key)}</span><span class="format-tag">${extension}</span></div><div class="availability"><i></i> ${status}</div><h3>${title}</h3><p class="download-lead">${lead}</p><p class="download-detail">${detail}</p><div class="file-meta">${file.bytes ? `<span>v${escapeHtml(file.version ?? downloads.version)}</span><span>${new Intl.NumberFormat(lang === "pt" ? "pt-MZ" : "en", { maximumFractionDigits: 1 }).format(file.bytes / 1e6)} MB</span>` : `<span>v${escapeHtml(file.version ?? downloads.version)}</span>`}</div>${ready ? `<a class="download-action" aria-label="${label} · ${title}" href="${escapeHtml(url)}">${icon("download")} ${label}</a>` : `<button class="download-action" disabled>${icon("clock")} ${label}</button>`}${file.sha256 ? `<details class="file-verification"><summary>${t("Detalhes do ficheiro e SHA256", "File details and SHA256")}</summary><p>${escapeHtml(file.filename)}</p><code>${escapeHtml(file.sha256)}</code><small>${t("SHA256 de referência, para comparares com o ficheiro transferido.", "Reference SHA256, for comparison with your downloaded file.")}</small></details>` : `<p class="linux-note">${t("Não há download Linux disponível nesta página.", "No Linux download is available on this page.")}</p>`}</article>`;
     })
     .join("");
 }
+const inks = ["#173aac","#bf3617","#5b2eaf","#006858"];
+const pi = Math.PI,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),line=(x,y,X,Y,c,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round"/>',circle=(x,y,r,c,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',path=(p,c,w=1,o=1)=>'<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',label=(x,y,s,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="I" font-size="13" fill="'+c+'">'+s+'</text>';
+function art(i){
+let c=inks[i],drawing='';
+
+  if(i===0){drawing=seq(35,j=>path(seq(161,k=>{
+  let t=k/160;return (k?'L':'M')+(10+230*t)+' '+(84+(25+28*Math.sin(pi*t))*Math.sin(7*t+1.9*j/34-.5)+(j-17)*1.18)}),c,1.34,.92))}
+
+  if(i===1){let pts=[[57,35,21],[192,42,24],[108,131,27],[209,115,14],[39,110,13],[121,74,38]];drawing='<defs><radialGradient id="red" cx=".29" cy=".2" r=".86"><stop stop-color="#fffbd4"/><stop offset=".22" stop-color="#ff9353"/><stop offset=".58" stop-color="#ee4d16"/><stop offset=".86" stop-color="#aa2110"/><stop offset="1" stop-color="#661720"/></radialGradient></defs>'+pts.slice(0,5).map(([x,y])=>line(121,74,x,y,c,8)+line(119,72,x-2,y-2,'#ff9659',3)).join('')+pts.map(([x,y,r])=>circle(x,y,r,'url(#red)')).join('')}
+
+  if(i===2){drawing=seq(54,j=>{
+  let a=j*pi/27,x=125+65*Math.cos(a),y=82+37*Math.sin(a);return '<ellipse cx="'+x+'" cy="'+y+'" rx="40" ry="23" transform="rotate('+(j*360/54+35)+' '+x+' '+y+')" stroke="'+c+'" stroke-width="1.4" fill="none"/>'})}
+
+  if(i===3){let dna=t=>[125+(t-.5)*199,80+(t-.5)*-75,Math.sin(t*11.4-1.1)*36];drawing=seq(34,j=>{
+  let [x,y,a]=dna(j/33);return line(x-a*.38,y-a,x+a*.38,y+a,c,2.5,.75)})+[-1,1].map(k=>path(seq(150,j=>{
+  let [x,y,a]=dna(j/149);return(j?'L':'M')+(x+k*a*.38)+' '+(y+k*a)}),c,6)).join('')+seq(34,j=>{
+  let [x,y,a]=dna(j/33);return circle(x-a*.38,y-a,4.3,c)+circle(x+a*.38,y+a,4.3,c)})}
+return '<svg class="art" viewBox="0 0 250 165" aria-hidden="true">'+drawing+'</svg>'}
+
+let disposePendulum = () => {};
+function mountPendulum() {
+  const el = selector => document.querySelector(selector);
+  const xy=(a,r)=>[315+Math.sin(a)*r,46+Math.cos(a)*r],arc=(r,a,b)=>'M'+xy(a,r).join(' ')+' A'+r+' '+r+' 0 0 0 '+xy(b,r).join(' ');
+
+  el('#ticks').innerHTML=[106,193,299].map(r=>path(arc(r,-1.1,1.1),'#86c5fc',1,.23)).join('')+seq(121,j=>{let a=(j-60)*pi/180;return line(...xy(a,300),...xy(a,j%10?305:314),'#a2d5ff',j%10?1:2,j % 10 ? .42 : .9)})+seq(7,j=>{let v=20*(j-3);return label(...xy(v*pi/180,336),v+'°','#abcaeb')})+[-1,1].map(k=>line(315,46,...xy(k*pi/3,300),'#9ad9ff',1,.35)).join('');
+
+  const range = el("#rope"), run = el("#run"), swing = el("#swing");
+  const angle = Math.PI / 4;
+  const fmt = new Intl.NumberFormat(lang === "pt" ? "pt-PT" : "en", {minimumFractionDigits:2, maximumFractionDigits:2});
+  let length, period, frame, previous, phase = 0, playing = false, visible = true;
+  // Finite-amplitude period for a 45° release, using the elliptic integral series.
+  const m = Math.sin(angle / 2) ** 2;
+  const factor = 2 * Math.PI * (1 + m/4 + 9*m*m/64 + 25*m**3/256 + 1225*m**4/16384);
+  const theta = p => angle*Math.cos(p) + angle**3*(Math.cos(p)-Math.cos(3*p))/192;
+  swing.innerHTML = '<path id="trace" stroke="#77d9ff" fill="none" opacity=".6" stroke-width="2"/>' +
+    seq(12,j=>circle(0,0,8+j*1.75,'#68b5ff',.028+j*.014)) +
+    line(315,46,315,46,'url(#wire)',2.6) + '<g>' + circle(0,0,80,'url(#glow)') +
+    circle(0,0,37,'url(#gold)') + circle(-13,-16,6,'white',.46) + '</g>';
+  const trail=swing.querySelectorAll(':scope > circle'), wire=swing.querySelector('line'), bob=swing.querySelector('g');
+  function draw() {
+    const r = 230*length, [x,y] = xy(theta(phase),r);
+    wire.setAttribute('x2',x); wire.setAttribute('y2',y);
+    bob.setAttribute("transform","translate("+x+" "+y+")");
+    trail.forEach((node,j)=>{
+      const [cx,cy] = xy(theta(phase-(12-j)*.12),r);
+      node.setAttribute("cx",cx); node.setAttribute("cy",cy);
+    });
+  }
+  function update() {
+    length = Number(range.value);
+    period = factor * Math.sqrt(length/9.81);
+    el("#trace").setAttribute("d",arc(230*length,-angle,angle));
+    el("#len").textContent = fmt.format(length)+" m";
+    range.setAttribute("aria-valuetext",el("#len").textContent);
+    el("#period").textContent = fmt.format(period)+" s";
+    draw();
+  }
+  function tick(now) {
+    phase += Math.min(100,now-previous)*.001*2*pi/period;
+    previous = now;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if(playing && visible && !document.hidden){
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function setPlaying(value){
+    playing = value;
+    run.innerHTML = playing ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>';
+    run.setAttribute("aria-label", playing ? t("Pausar pêndulo","Pause pendulum") : t("Iniciar pêndulo","Start pendulum"));
+    sync();
+  }
+  run.onclick = () => setPlaying(!playing);
+  range.oninput = update;
+  el("#reset").onclick = () => {phase=0; range.value="1"; update(); setPlaying(false)};
+  update();
+  setPlaying(false);
+  const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+  observer.observe(swing.ownerSVGElement);
+  document.addEventListener("visibilitychange",sync);
+  disposePendulum = () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    document.removeEventListener("visibilitychange",sync);
+  };
+}
+
 function renderInstallerSafety() {
-  return `<section class="section wrap installer-safety" id="windows-safety" aria-labelledby="safety-title">
-  <div class="safety-copy"><div class="eyebrow">${t("WINDOWS / VERIFICAR PRIMEIRO", "WINDOWS / VERIFY FIRST")}</div>
-  <h2 id="safety-title">${t("Um aviso merece atenção.", "A warning deserves attention.")}</h2>
-  <p>${t("No Edge, «não é frequentemente transferido» indica pouca reputação de transferência. Não é o mesmo que uma detecção de malware, nem garante que o ficheiro seja seguro. O SmartScreen do Windows é uma verificação separada, ao abrir a aplicação.", "In Edge, “isn't commonly downloaded” indicates limited download reputation. It is not the same as a malware detection, nor a guarantee that the file is safe. Windows SmartScreen is a separate check when opening an application.")}</p>
-  <ol><li>${t("Na página oficial, confirme o domínio e clique em «Descarregar para Windows» (ou no botão do instalador Windows escolhido).", "On the official page, confirm the domain and click “Download for Windows” (or the button for your chosen Windows installer).")} <code>simlab.danielpro.dev</code></li><li><strong>${t("Confirma a origem.", "Confirm the source.")}</strong> ${t("Só se o Edge disser que o ficheiro não é transferido com frequência: confirme o domínio oficial, o nome exacto do ficheiro e a versão esperada. A página oficial deve publicar um SHA-256 para esse ficheiro. Se não publicar, pare.", "Only if Edge says the file isn’t commonly downloaded: confirm the official domain, exact filename and expected version. The official page must publish a SHA-256 for that exact file. If it does not, stop.")}</li>
-  <li><strong>${t("Guarda sem abrir.", "Save without opening.")}</strong> ${t("Nas Transferências do Edge, abra o menu ⋯ do ficheiro e escolha Manter (Keep). Em seguida, abra a seta junto de Eliminar (Delete) e escolha Manter mesmo assim (Keep anyway). Isto só guarda o ficheiro. Não clique em «Abrir ficheiro».", "In Edge Downloads, open the file’s ⋯ menu and choose Keep. Next, open the arrow beside Delete and choose Keep anyway. This only saves the file. Do not click “Open file”.")}</li>
-  <li><strong>${t("Confirma o ficheiro antes de executar.", "Check the file before running it.")}</strong> ${t("Compara o SHA-256 completo com o publicado para este ficheiro. Se houver uma assinatura digital, verifica a assinatura e o editor esperado nas Propriedades. Os executáveis do SimLab publicados aqui não estão assinados.", "Compare the full SHA-256 against the value published for this file. If there is a digital signature, check the signature and expected publisher in Properties. The SimLab executables published here are unsigned.")}</li></ol>
+  return `<section class="wrap installer-safety" id="windows-safety" aria-label="${t("Ajuda para Windows","Windows help")}">
+    <details class="guide"><summary>${t("Como verificar o ficheiro no Windows","How to check your file on Windows")}<span aria-hidden="true">+</span></summary>
+    <div class="safety-grid"><div class="safety-copy">
+    <h3>${t("Antes de abrir o ficheiro","Before opening the file")}</h3>
+    <ol>
+      <li>${t("Confirma que iniciaste a transferência em","Check that you started the download at")} <code>simlab.danielpro.dev</code>.</li>
+      <li>${t("Confere o nome e a versão em «Detalhes do ficheiro e SHA256». Um aviso de transferência pouco frequente, por si só, não garante a segurança do ficheiro.","Check the name and version under “File details and SHA256”. An uncommon download notice alone does not establish that the file is safe.")}</li>
+      <li>${t("Compara o SHA-256 do ficheiro com o da opção escolhida. Mantém as protecções activas.","Compare the file’s SHA-256 with the value for your selected download. Keep protections enabled.")}</li>
+    </ol>
   <p class="safety-stop">${t("Se não puder verificar a origem ou o ficheiro, o SHA-256 for diferente ou houver um aviso de perigo, de malware ou um bloqueio por política ou pelo administrador, não prossiga nem execute. Mantenha as protecções activas.", "If you cannot verify the source or file, the SHA-256 differs, or there is an unsafe-file or malware warning or a policy or administrator block, stop and do not run the file. Keep protections enabled.")}</p>
   <details class="safety-hashes"><summary>${t("Comparar SHA-256 no PowerShell", "Compare SHA-256 in PowerShell")}</summary><p>${t("Na pasta onde guardaste o ficheiro, executa o comando correspondente. Compara todos os caracteres do resultado com a referência. Um hash igual confirma integridade, não segurança nem identidade do editor.", "In the folder where you saved the file, run the corresponding command. Compare every character of the result with the reference. A matching hash confirms integrity, not safety or publisher identity.")}</p>
   ${["setup", "portable"].map((key) => `<div class="safety-hash"><strong>${downloads[key].filename}</strong><code>Get-FileHash -LiteralPath '.\\${downloads[key].filename}' -Algorithm SHA256</code><code>${downloads[key].sha256}</code></div>`).join("")}</details>
   <p class="safety-contact"><a href="https://danielpro.dev">${t("Contactar o programador →", "Contact the developer →")}</a></p></div>
   <figure class="safety-visual"><video id="safety-video" controls muted loop playsinline preload="none" width="960" height="540" poster="/assets/install-guide/install-guide-en-light-v5-poster.webp" aria-label="${t("Ilustração: verificar um instalador Windows", "Illustration: checking a Windows installer")}"><source src="/assets/install-guide/install-guide-en-light-v5.mp4" type="video/mp4"></video><figcaption>${t("Simulação sem som: guardar no Microsoft Edge e verificar o SHA-256 antes de executar.", "Silent simulation: saving in Microsoft Edge and checking the SHA-256 before running.")}</figcaption></figure>
-  </section>`;
+    </div></details></section>`;
 }
-
 let safetyCleanup = () => {};
 function render() {
+  disposePendulum();
   safetyCleanup();
   motionCleanup();
   cardObserver?.disconnect();
   document.documentElement.lang = lang === "pt" ? "pt-MZ" : "en";
   document.title = t(
-    "SimLab — A ciência nas tuas mãos",
-    "SimLab — Science in your hands",
+    "SimLab — A ciência em movimento",
+    "SimLab — Science in motion",
   );
   document.querySelector('meta[name="description"]').content = t(
     "Explora Física, Química, Matemática e Biologia com o SimLab. 89 experiências, incluindo o Estúdio de criação. Disponível para Windows e Linux. Funciona sem internet.",
@@ -357,46 +449,106 @@ function render() {
   );
   document.querySelector("#app").innerHTML = `
  <a class="skip" href="#main">${t("Saltar para o conteúdo", "Skip to content")}</a>
- <header><a class="brand" href="#" aria-label="SimLab"><img src="/assets/mark.svg" width="40" height="40" alt=""><span>SimLab</span></a><nav id="primary-nav" aria-label="${t("Navegação principal", "Main navigation")}"><a href="#explorar">${t("Explorar", "Explore")}</a><a href="#experiencia">${t("A experiência", "The experience")}</a><a href="#perguntas">${t("Perguntas", "Questions")}</a></nav><div class="header-actions"><button id="language" aria-label="${t("Switch to English", "Mudar para português")}" class="language">${icon("globe")} ${lang === "pt" ? "EN" : "PT"}</button><button id="theme" class="language" type="button"></button><a class="button small" href="#download">${t("Obter o SimLab", "Get SimLab")} ${icon("arrow-up-right")}</a><button class="menu" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${t("Abrir menu", "Open menu")}">${icon("menu")}</button></div></header>
- <main id="main" tabindex="-1"><section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span> ${t("A CURIOSIDADE É O PONTO DE PARTIDA", "CURIOSITY IS THE STARTING POINT")}</div><h1>${t("A ciência<br>nas tuas <span>mãos.</span>", "Science.<br>In your <span>hands.</span>")}</h1><p>${t("E se pudesses ver uma ideia acontecer? Explora, altera, descobre. O teu laboratório de Física, Química, Matemática e Biologia — mesmo sem internet.", "What if you could watch an idea come to life? Explore, change, discover. Your Physics, Chemistry, Mathematics and Biology lab — even without internet.")}</p><div class="hero-buttons"><a class="button" href="#download">${icon("download")} ${t("Obter o SimLab", "Get SimLab")}</a><a class="text-link" href="#explorar">${t("Conhecer as simulações", "Explore the simulations")} ${icon("arrow-right")}</a></div><div class="hero-note">${icon("wifi-off")} ${t("Windows e Linux · Português e inglês", "Windows and Linux · Portuguese and English")}</div></div>
- <div class="hero-lab"><div class="lab-heading"><span class="live-dot"></span>${t("UM OLHAR DENTRO DO SIMLAB", "A LOOK INSIDE SIMLAB")}<span>2D + 3D</span></div><figure class="lab-feature"><img data-capture="cell-3d" src="${captureSrc("cell-3d")}" width="2512" height="1774" fetchpriority="high" alt="${t("Simulação real de uma célula em 3D com organelos identificados", "Actual 3D cell simulation with labelled organelles")}"><figcaption><span>${icon("dna")} ${t("Explorador da célula", "Cell explorer")}</span><span>${t("BIOLOGIA", "BIOLOGY")} / 3D</span></figcaption></figure><div class="lab-pair"><figure><img data-capture="dna-3d" loading="lazy" decoding="async" src="${captureSrc("dna-3d")}" width="2512" height="1774" alt="${t("Dupla hélice de ADN na aplicação real", "DNA double helix in the actual application")}"><figcaption>${t("A estrutura da vida", "The structure of life")}<span>ADN / DNA</span></figcaption></figure><figure><img data-capture="molecule-3d" loading="lazy" decoding="async" src="${captureSrc("molecule-3d")}" width="2512" height="1774" alt="${t("Molécula de água na simulação real", "Water molecule in the actual simulation")}"><figcaption>${t("O mundo molecular", "The molecular world")}<span>H₂O</span></figcaption></figure></div><p class="lab-caption">${t("Simulações executadas no renderizador oficial. Clica para ampliar.", "Simulations running in the official renderer. Click to enlarge.")}</p></div></section>
- <div class="stats wrap"><div><strong>89<span>↗</span></strong><p>${t("experiências, incluindo o Estúdio", "experiences, including the Studio")}</p></div><div><strong>04</strong><p>${t("áreas para descobrir", "areas to discover")}</p></div><div><strong>2D <span>+ </span>3D</strong><p>${t("novas formas de observar", "new ways to observe")}</p></div><div><strong>Offline</strong><p>${t("a curiosidade não precisa de Wi-Fi", "curiosity needs no Wi-Fi")}</p></div></div>
- <section class="section wrap" id="explorar"><div class="section-top"><div><div class="eyebrow">01 / ${t("EXPLORAR", "EXPLORE")}</div><h2>${t("Uma pergunta.<br>Infinitas possibilidades.", "One question.<br>Endless possibilities.")}</h2></div><p>${t("Do movimento de uma bola à estrutura do ADN. Segue a tua curiosidade por quatro mundos ligados pela ciência.", "From a moving ball to the structure of DNA. Follow your curiosity through four worlds connected by science.")}</p></div><div class="subject-grid">${Object.entries(
-   cats,
- )
-   .map(
-     ([key, c], i) =>
-       `<button class="subject ${key}" data-subject="${key}"><span class="subject-top">${icon(c[2])}<span>0${i + 1}</span></span><h3>${t(c[0], c[1])}</h3><p>${[t("Movimento, energia e ondas.", "Motion, energy and waves."), t("Matéria que se transforma.", "Matter in transformation."), t("Ideias que ganham forma.", "Ideas taking shape."), t("A vida, vista de perto.", "Life, up close.")][i]}</p><span class="subject-bottom">${catalogue.filter((e) => e.cat === key).length} ${t("experiências", "experiences")} ${icon("arrow-up-right")}</span></button>`,
-   )
-   .join("")}</div>
- <div class="catalogue" id="catalogue" tabindex="-1"><div class="catalogue-head"><h3>${t("Encontra a tua próxima descoberta", "Find your next discovery")}</h3><label class="search">${icon("search")}<input id="search" type="search" placeholder="${t("Pesquisar experiências…", "Search experiences…")}" aria-label="${t("Pesquisar experiências", "Search experiences")}"></label></div><div class="filters" role="group" aria-label="${t("Filtrar por área", "Filter by area")}"><button data-filter="all" aria-pressed="true">${t("Todas", "All")}</button>${Object.entries(
-   cats,
- )
-   .map(
-     ([k, c]) =>
-       `<button data-filter="${k}" aria-pressed="false">${t(c[0], c[1])}</button>`,
-   )
-   .join(
-     "",
-   )}</div><p id="result-count" aria-live="polite"></p><div id="results"></div><button id="show-all" aria-controls="results" aria-expanded="false" class="text-link">${t("Ver todo o catálogo", "View full catalogue")} ${icon("arrow-right")}</button><p class="catalogue-note">${t("Catálogo da aplicação para computador. As simulações abrem no SimLab.", "Desktop application catalogue. Simulations run inside SimLab.")}</p></div></section>
- <section class="experience" id="experiencia"><div class="wrap"><div class="section-top"><div><div class="eyebrow">02 / ${t("EXPERIMENTAR", "EXPERIMENT")}</div><h2>${t("Menos «imagina».<br>Mais «olha o que acontece».", "Less “imagine”.<br>More “watch this”.")}</h2></div><p>${t("Muda uma variável. Observa o resultado. Volta a tentar. Cada experiência é um convite para fazer novas perguntas.", "Change a variable. Observe the result. Try again. Every experiment invites a new question.")}</p></div><div class="gallery-controls" role="group" aria-label="${t("Imagens da aplicação", "Application images")}">${[
+ <header><a class="brand" href="#" aria-label="SimLab"><img src="/assets/mark.svg" width="40" height="40" alt=""><span>SimLab</span></a><nav id="primary-nav" aria-label="${t("Navegação principal", "Main navigation")}"><a href="#explorar">${t("Catálogo", "Catalogue")}</a><a href="#experiencia">${t("Galeria", "Gallery")}</a><a href="#estudio">${t("Estúdio","Studio")}</a><a href="#perguntas">${t("Perguntas", "Questions")}</a></nav><div class="header-actions"><button id="language" aria-label="${t("Switch to English", "Mudar para português")}" class="language">${icon("globe")} ${lang === "pt" ? "EN" : "PT"}</button><button id="theme" class="language" type="button"></button><a class="button small" href="#download">${t("Obter o SimLab", "Get SimLab")} ${icon("arrow-up-right")}</a><button class="menu" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${t("Abrir menu", "Open menu")}">${icon("menu")}</button></div></header>
+<main id="main" tabindex="-1">
+<section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><i></i> ${t("Laboratório virtual","Virtual laboratory")} &nbsp; / &nbsp; 2D + 3D</div>
+    <h1>${t("A ciência em<br><span>movimento.</span>","Science in<br><span>motion.</span>")}</h1>
+    <p>${t("Encurta o fio do pêndulo e observa o que muda. No SimLab tens 89 experiências para explorar, mesmo sem internet.","Shorten the pendulum string and see what changes. Explore 89 experiences in SimLab, even offline.")}</p>
+    <div class="hero-buttons"><a class="button" href="#download">${icon("download")} ${t("Obter o SimLab","Get SimLab")}</a><a class="text-link" href="#explorar">${t("Ver catálogo","View catalogue")} ${icon("arrow-right")}</a></div>
+    <div class="hero-note">${icon("wifi-off")} ${t("Windows e Linux · Português e inglês","Windows and Linux · Portuguese and English")}</div>
+  </div>
+  <div class="hero-lab">
+    <div class="lab-heading"><h2>${t("Pêndulo simples","Simple pendulum")}</h2><span>${t("Demonstração","Live demo")}</span></div>
+    <svg class="orb" viewBox="0 0 630 405" aria-label="${t("Pêndulo simples em movimento", "Simple pendulum in motion")}" role="img">
+<defs><pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".95" fill="#9bccff" opacity=".36"/></pattern>
+<radialGradient id="gold" cx=".34" cy=".22" r=".79"><stop stop-color="#fffde3"/><stop offset=".15" stop-color="#ffe995"/><stop offset=".46" stop-color="#ffca3c"/><stop offset=".8" stop-color="#df7622"/><stop offset=".94" stop-color="#9a4420"/><stop offset="1" stop-color="#ffb95c"/></radialGradient><radialGradient id="glow"><stop stop-color="#ffb933" stop-opacity=".48"/><stop offset="1" stop-color="#ff9c0a" stop-opacity="0"/></radialGradient>
+<linearGradient id="wire"><stop stop-color="#b7e1ff"/><stop offset="1" stop-color="#fff1b4"/></linearGradient></defs>
+<rect width="630" height="405" fill="url(#points)"/>
+<g id="ticks"></g><path d="M315 46V379" stroke="#a1c9ff" stroke-opacity=".68" stroke-dasharray="5 6"/><g id="swing"></g>
+<rect x="254" y="28" width="122" height="5" rx="2" fill="#9fc5f0"/><path d="M298 33H332L323 52H307Z" fill="#89aacd"/><circle cx="315" cy="46" r="8" fill="#0e2036" stroke="#e4f1ff" stroke-width="2"/><circle cx="315" cy="46" r="2" fill="#fff"/></svg>
+    <div class="controls">
+      <button id="run" type="button"></button>
+      <label>${t("Comprimento do fio","String length")} <b id="len"></b><input id="rope" aria-label="${t('Comprimento do fio','String length')}" type="range" min=".40" max="1.20" step=".05" value="1"></label>
+      <div class="time">${t("Período","Period")}<strong id="period"></strong></div>
+      <button id="reset" aria-label="${t('Repor pêndulo','Reset pendulum')}" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
+    </div>
+  </div>
+</section>
+<div class="subject-strip wrap">${Object.entries(cats).map(([key,c])=>`<button data-quick="${key}" class="${key}">${icon(c[2])} ${t(c[0],c[1])} <span>${catalogue.filter(x=>x.cat===key).length}</span></button>`).join("")}</div>
+<section id="explorar" class="atlas section">
+  <div class="wrap">
+    <div class="atlas-head">
+      <div class="eyebrow">01 &nbsp; / &nbsp; ${t("Catálogo","Catalogue")}</div>
+      <h2>${t("O que queres <em>investigar?</em>","What will you <em>explore?</em>")}</h2>
+      <p>${t("89 experiências em quatro disciplinas, incluindo o Estúdio de criação.","89 experiences across four subjects, including the creation Studio.")}</p>
+      <form class="search">${icon("search")}<input id="search" type="search" placeholder="${t("Pesquisa por tema, como luz ou ADN","Search for a topic, like light or DNA")}" aria-label="${t("Pesquisar experiências","Search experiences")}"><button aria-label="${t("Ver resultados","Show results")}">${icon("arrow-right")}</button></form>
+    </div>
+    <div class="subject-grid">${Object.entries(cats).map(([key,c],i)=>
+      `<button class="subject ${key}" data-subject="${key}">
+        <span class="subject-top">0${i+1} ${icon("arrow-up-right")}</span>${art(i)}
+        <strong>${t(c[0],c[1])}</strong>
+        <span>${catalogue.filter(x=>x.cat===key).length} ${t("experiências","experiences")}</span>
+      </button>`).join("")}
+    </div>
+    <div class="catalogue" id="catalogue" tabindex="-1">
+      <div class="filters" role="group" aria-label="${t("Filtrar por área","Filter by area")}">
+        <button data-filter="all" aria-pressed="true">${t("Todas","All")}</button>
+        ${Object.entries(cats).map(([k,c])=>`<button data-filter="${k}" aria-pressed="false">${t(c[0],c[1])}</button>`).join("")}
+      </div>
+      <p id="result-count" aria-live="polite"></p><div id="results"></div>
+      <button id="show-all" aria-controls="results" aria-expanded="false" class="text-link"></button>
+      <p class="catalogue-note">${t("As experiências do catálogo abrem na aplicação para computador.","Catalogue experiences open in the desktop app.")}</p>
+    </div>
+  </div>
+</section>
+<section class="experience section" id="experiencia"><div class="wrap">
+  <div class="eyebrow">02 &nbsp; / &nbsp; ${t("Dentro do SimLab","Inside SimLab")}</div>
+  <div class="preview-grid">
+    <div class="gallery-aside">
+      <h2>${t("Vê a ciência <em>de perto.</em>","Take a <em>closer look.</em>")}</h2>
+      <p>${t("Escolhe uma experiência. Clica na imagem para ampliar a captura real da aplicação.","Choose an experience. Click the image to enlarge the actual screenshot from the app.")}</p>
+      <div class="gallery-controls" role="group" aria-label="${t("Imagens da aplicação","Application images")}">${[
    ["cell-3d", "Explorador da célula", "Cell explorer"],
    ["molecule-3d", "Moléculas em 3D", "Molecules in 3D"],
    ["projectile", "Lançamento de projécteis", "Projectile motion"],
    ["function-grapher", "Gráficos de funções", "Function graphs"],
    ["dna-3d", "Dupla hélice de ADN", "DNA double helix"],
- ]
-   .map(
-     ([id, pt, en], i) =>
-       `<button data-preview="${id}" aria-pressed="${i === 0}">${t(pt, en)}</button>`,
-   )
-   .join(
-     "",
-   )}</div><div class="gallery-playback"><button id="gallery-motion" type="button"></button><span>${t("Uma experiência por segundo · pausa ao apontar ou usar o teclado", "One experience per second · pauses on hover or keyboard focus")}</span></div><div class="preview-grid"><figure class="preview-main"><img data-capture="cell-3d" src="${captureSrc("cell-3d")}" width="2512" height="1774" loading="lazy" decoding="async" alt="${t("Captura real do explorador da célula em 3D", "Actual capture of the 3D cell explorer")}"><figcaption><span>${icon("dna")} ${t("Explorador da célula", "Cell explorer")}</span><span>3D / ${t("BIOLOGIA", "BIOLOGY")}</span></figcaption></figure><div class="experience-features"><article>${icon("sliders-horizontal")}<h3>${t("Tu controlas a experiência.", "You control the experiment.")}</h3><p>${t("Ajusta parâmetros, pausa o movimento e avança passo a passo. Observa medições e gráficos nas experiências que os incluem.", "Adjust parameters, pause motion and advance step by step. Observe readings and graphs in experiments that include them.")}</p></article><article>${icon("wifi-off")}<h3>${t("Leva o laboratório contigo.", "Take your lab with you.")}</h3><p>${t("Depois de transferida, a aplicação funciona sem internet. Guarda configurações .simlab e imagens do palco para retomar uma ideia.", "Once downloaded, the application works offline. Save .simlab configurations and stage images to return to an idea.")}</p></article></div></div><details class="motion-demo"><summary>${t("Ver o ADN em movimento", "Watch DNA in motion")}</summary><video data-demo="dna-3d" controls playsinline preload="none" poster="${captureSrc("dna-3d")}" aria-label="${t("Rotação real da dupla hélice de ADN", "Actual rotation of the DNA double helix")}"></video><p>${t("Rotação por arrasto no renderizador oficial da aplicação. Sem som.", "Drag rotation in the official application renderer. No audio.")}</p></details><p class="image-note">${t("Captura real em alta resolução. Clica na imagem para ver os pormenores.", "Actual high-resolution capture. Click the image to see the details.")}</p></div></section>
- <section class="section wrap studio"><div><div class="eyebrow">03 / ${t("CRIAR", "CREATE")}</div><h2>${t("A próxima experiência<br>pode ser tua.", "The next experiment<br>could be yours.")}</h2><p>${t("No Estúdio de criação, constrói cenários e explora as tuas próprias ideias. Guarda o trabalho e continua a experimentar.", "Build scenes and explore your own ideas in the creation Studio. Save your work and keep experimenting.")}</p><a class="text-link" href="#download">${t("Descobrir o Estúdio no SimLab", "Discover the Studio in SimLab")} ${icon("arrow-right")}</a></div><figure><video data-demo="studio" muted loop controls playsinline preload="none" poster="${captureSrc("studio")}" aria-label="${t("Cinco exemplos reais do Estúdio: circuito, química, função quadrática, fotossíntese e movimento lunar", "Five real Studio examples: circuit, chemistry, quadratic function, photosynthesis and lunar motion")}"></video><figcaption>${t("ESTÚDIO EM ACÇÃO · REPRODUZIR DEMONSTRAÇÃO", "STUDIO IN ACTION · PLAY DEMONSTRATION")}</figcaption><p class="demo-description">${t("Cinco ideias no Estúdio: circuito, neutralização, parábola, fotossíntese e movimento na Lua. Gravação real, sem som. Reproduz ao entrar no ecrã; usa os controlos para pausar. Com movimento reduzido, começa apenas quando escolhes reproduzir.", "Five Studio ideas: circuit, neutralisation, parabola, photosynthesis and motion on the Moon. Actual recording, without audio. Plays when it enters the screen; use the controls to pause. With reduced motion, playback starts only when you choose.")}</p></figure></section>
- <section id="download" class="download-section"><div class="wrap download-hub"><div class="download-heading"><div><div class="eyebrow">${t("O TEU PRÓXIMO PASSO", "YOUR NEXT STEP")}</div><h2>${t("O teu laboratório.<br>À tua maneira.", "Your laboratory.<br>Your way.")}</h2></div><p>${t("Escolhe o formato para o teu computador: instalador ou versão portátil para Windows, AppImage para Linux.", "Choose the format for your computer: installer or portable version for Windows, AppImage for Linux.")}</p></div><div class="download-platforms">${renderDownloads()}</div><div class="download-footnote">${icon("shield-check")}<p>${t("Windows 1.0.3: instalador e versão portátil disponíveis. Os executáveis não estão assinados digitalmente e o Windows pode mostrar um aviso. O AppImage para Linux também está disponível na versão 1.0.3.", "Windows 1.0.3: installer and portable version available. The executables are not digitally signed and Windows may show a warning. The Linux AppImage is also available in version 1.0.3.")}</p></div></div></section>
+      ].map(([id,pt,en],i)=>`<button data-preview="${id}" aria-pressed="${i===0}">${t(pt,en)}${icon("arrow-up-right")}</button>`).join("")}</div>
+      <button id="gallery-motion" type="button"></button>
+    </div>
+    <figure class="preview-main lab-feature">
+      <img data-capture="cell-3d" src="${captureSrc('cell-3d')}" width="2512" height="1774" loading="lazy" alt="${t('Explorador da célula em 3D','3D cell explorer')}">
+      <figcaption><span>${t("Explorador da célula","Cell explorer")}</span><span>${t("Consegues localizar o núcleo e as mitocôndrias?","Can you locate the nucleus and mitochondria?")}</span></figcaption>
+    </figure>
+  </div>
+  <details class="motion-demo"><summary>${t("Ver o ADN em movimento", "Watch DNA in motion")}</summary><video data-demo="dna-3d" controls playsinline preload="none" poster="${captureSrc("dna-3d")}" aria-label="${t("Rotação real da dupla hélice de ADN", "Actual rotation of the DNA double helix")}"></video><p>${t("Rotação por arrasto no renderizador oficial da aplicação. Sem som.", "Drag rotation in the official application renderer. No audio.")}</p></details>
+</div></section>
+<section class="studio section" id="estudio"><div class="wrap studio-layout">
+  <div>
+    <div class="eyebrow">03 &nbsp; / &nbsp; ${t("Estúdio de criação","Creation Studio")}</div>
+    <h2>${t("E se a experiência <em>fosse tua?</em>","What if you <em>built it?</em>")}</h2>
+    <p>${t("Monta um circuito, desenha uma parábola ou simula o movimento na Lua. Ajusta as variáveis e observa o que muda.","Build a circuit, draw a parabola or simulate motion on the Moon. Change the variables and observe the results.")}</p>
+    <ul><li>${icon("play")} ${t("Pausa e avança passo a passo.","Pause and advance step by step.")}</li>
+    <li>${icon("wifi-off")} ${t("Guarda o ficheiro .simlab e retoma a experiência sem internet.","Save a .simlab file and continue offline.")}</li></ul>
+    <a class="button" href="#download">${t("Obter o SimLab","Get SimLab")} ${icon("arrow-right")}</a>
+  </div>
+  <figure><video data-demo="studio" muted loop controls playsinline preload="none" poster="${captureSrc("studio")}" aria-label="${t("Cinco exemplos reais do Estúdio: circuito, química, função quadrática, fotossíntese e movimento lunar", "Five real Studio examples: circuit, chemistry, quadratic function, photosynthesis and lunar motion")}"></video>
+    <figcaption>${t("Cinco exemplos no Estúdio · Gravação da aplicação, sem som","Five Studio examples · Silent recording of the app")}</figcaption></figure>
+</div></section>
+<section id="download" class="download-section section">
+  <div class="wrap download-hub">
+    <div class="eyebrow">04 &nbsp; / &nbsp; ${t("Transferências","Downloads")}</div>
+    <h2>${t("Leva o laboratório <em>contigo.</em>","Take your lab <em>with you.</em>")}</h2>
+    <p>${t("Escolhe a versão para o teu computador. Depois da transferência, podes usar o SimLab sem internet.","Choose a version for your computer. Once downloaded, SimLab works offline.")}</p>
+    <div class="download-platforms">${renderDownloads()}</div>
+    <div class="download-footnote">${icon("shield-check")}<p>${t("Os ficheiros para Windows não estão assinados digitalmente. Se aparecer um aviso, verifica a origem e o ficheiro antes de o executar.","The Windows files are not digitally signed. If a warning appears, verify the source and file before running it.")}</p></div>
+  </div>
+</section>
 ${renderInstallerSafety()}
- <section class="section wrap faq" id="perguntas"><div><div class="eyebrow">04 / ${t("BOM SABER", "GOOD TO KNOW")}</div><h2>${t("Antes de começar.", "Before you begin.")}</h2></div><div>${[
+
+ <section class="section wrap faq" id="perguntas"><div><div class="eyebrow">05 / ${t("PERGUNTAS", "QUESTIONS")}</div><h2>${t("Antes de <em>começar.</em>", "Before you <em>begin.</em>")}</h2></div><div>${[
    [
      t("Preciso de internet?", "Do I need internet?"),
      t(
@@ -413,8 +565,8 @@ ${renderInstallerSafety()}
    ],
    [
      t(
-       "Qual é a diferença entre as duas versões?",
-       "What is the difference between the downloads?",
+       "Qual é a diferença entre as versões para Windows?",
+       "How do the Windows versions differ?",
      ),
      t(
        "O instalador instala a aplicação no Windows. A versão portátil abre directamente, sem instalação. Ambas correspondem à versão 1.0.3.",
@@ -444,7 +596,14 @@ ${renderInstallerSafety()}
        `<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`,
    )
    .join("")}</div></section></main>
- <footer class="wrap"><a class="brand" href="#"><img src="/assets/mark.svg" width="36" height="36" alt=""><span>SimLab</span></a><p>${t("Uma criação de", "Created by")} <a href="https://github.com/danielcodemoz">Daniel Marcos · Danielpro</a></p><a href="https://github.com/danielcodemoz">${t("O autor", "The creator")} ↗</a><span>© 2026</span></footer>`;
+<footer><div class="wrap footer-inner">
+  <a class="brand" href="#"><img src="/assets/mark.svg" width="36" height="36" alt="">SimLab</a>
+  <p>© 2026 <a href="https://danielpro.dev/">Daniel Marcos · DanielPro</a></p>
+  <a href="#explorar">${t("Catálogo","Catalogue")}</a>
+  <a href="#download">${t("Transferências","Downloads")}</a>
+  <a href="#">${t("Topo","Top")} ↑</a>
+</div></footer>`;
+  mountPendulum();
   document.querySelectorAll("img[data-capture]").forEach((img) => {
     if (img.closest("a")) return;
     const link = document.createElement("a");
@@ -578,29 +737,33 @@ ${renderInstallerSafety()}
     target.focus({ preventScroll: true });
   };
   document.querySelector("#search").value = query;
+  document.querySelector(".search").onsubmit = event => {
+    event.preventDefault();
+    document.querySelector("#catalogue").focus({preventScroll:true});
+    document.querySelector("#catalogue").scrollIntoView();
+  };
+  document.querySelectorAll("[data-quick]").forEach(button=>{
+    button.onclick = () => document.querySelector('[data-subject="'+button.dataset.quick+'"]').click();
+  });
   document.querySelector("#search").oninput = (e) => {
     query = e.target.value;
+    expanded = false;
     drawResults();
   };
   document.querySelectorAll("[data-filter]").forEach(
     (b) =>
-      (b.onclick = (event) => {
-        if (event) {
-          galleryPaused = true;
-          updateGalleryToggle();
-        }
+      (b.onclick = () => {
         filter = b.dataset.filter;
+        expanded = false;
         drawResults();
       }),
   );
   document.querySelectorAll("[data-subject]").forEach(
     (b) =>
-      (b.onclick = (event) => {
-        if (event) {
-          galleryPaused = true;
-          updateGalleryToggle();
-        }
+      (b.onclick = () => {
         filter = b.dataset.subject;
+        expanded = false;
+        query = document.querySelector("#search").value = "";
         drawResults();
         const catalogueSection = document.querySelector("#catalogue");
         catalogueSection.focus({ preventScroll: true });
@@ -657,13 +820,21 @@ ${renderInstallerSafety()}
         ).textContent = b.textContent;
         document.querySelector(
           ".preview-main figcaption span:last-child",
-        ).textContent = t("IMAGEM DA APLICAÇÃO", "APPLICATION IMAGE");
+        ).textContent = ({
+          "cell-3d": t("Consegues localizar o núcleo e as mitocôndrias?", "Can you locate the nucleus and mitochondria?"),
+          "molecule-3d": t("Quantos átomos de hidrogénio se ligam ao oxigénio?", "How many hydrogen atoms bond to oxygen?"),
+          "projectile": t("Que forma tem a trajectória da bola?", "What shape does the ball’s path make?"),
+          "function-grapher": t("Onde é que a curva cruza os eixos?", "Where does the curve cross the axes?"),
+          "dna-3d": t("Como se ligam as duas cadeias de ADN?", "How do the two DNA strands connect?")
+        })[b.dataset.preview];
       }),
   );
 }
 let expanded = false;
 function drawResults() {
   const term = normalizeSearch(query);
+  document.querySelector(".subject-grid").hidden = !!term;
+  document.querySelectorAll("[data-subject]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.subject===filter)));
   const items = searchIndex.filter(
     (entry) =>
       (filter === "all" || entry.cat === filter) &&
@@ -675,12 +846,14 @@ function drawResults() {
       b.setAttribute("aria-pressed", String(b.dataset.filter === filter)),
     );
   document.querySelector("#result-count").textContent =
-    `${items.length} ${t("experiências encontradas", "experiences found")}`;
+    items.length === 1
+      ? t("1 experiência encontrada", "1 experience found")
+      : `${items.length} ${t("experiências encontradas", "experiences found")}`;
   document.querySelector("#results").innerHTML = items.length
     ? (expanded ? items : items.slice(0, 8))
         .map(
           (e) =>
-            `<article class="result ${e.cat}"><span class="result-icon">${icon(cats[e.cat][2])}</span><div><h4>${escapeHtml(e[lang])}</h4><p>${t(cats[e.cat][0], cats[e.cat][1])} <span>· ${escapeHtml(e.dim)}</span></p></div></article>`,
+            `<article class="result ${e.cat}"><span class="result-icon">${icon(cats[e.cat][2])}</span><div><h3>${escapeHtml(e[lang])}</h3><p>${t(cats[e.cat][0], cats[e.cat][1])} <span>· ${escapeHtml(e.dim)}</span></p></div></article>`,
         )
         .join("")
     : `<p class="empty">${t("Nenhuma experiência encontrada. Tenta outro termo ou outra área.", "No experiences found. Try another term or subject.")}</p>`;

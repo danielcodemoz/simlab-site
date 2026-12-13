@@ -112,9 +112,13 @@ h1 span{color:var(--yellow)}
 @media(min-width:961px){#result-count{justify-self:end}}
 #result-count,.catalogue-note{font-size:13px}
 #results{grid-column:1/-1;gap:0 22px;margin-block:8px}
-.result{padding:17px 0;border-top:1px solid var(--line)}
-.result h3{font-size:15px;line-height:1.35;letter-spacing:-.022em;font-weight:650}
-.result p{font-size:12px;margin-top:3px}
+.result{padding:17px 0;border-top:1px solid var(--line);text-align:left;gap:10px}
+.result-copy{display:grid;flex:1;gap:4px;overflow-wrap:anywhere}
+.result>svg{width:16px;color:var(--muted);transition:transform .2s}
+.result:hover strong,.result:focus-visible strong{color:var(--action)}
+.result:hover>svg{transform:translate(2px,-2px);color:var(--action)}
+.result strong{font-size:15px;line-height:1.35;letter-spacing:-.022em;font-weight:650}
+.result small{font-size:12px;color:var(--muted)}
 .result-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--shade);color:var(--deep)}
 .empty{grid-column:1/-1}
 #show-all{color:var(--action);min-height:44px;width:fit-content}
@@ -181,7 +185,7 @@ code,.file-verification p{overflow-wrap:anywhere}
 .guide>summary,.faq summary{list-style:none;display:flex;gap:16px;align-items:center;justify-content:space-between;font-weight:620;font-size:clamp(16px,1.3vw,20px);letter-spacing:-.025em;padding:20px 0}
 summary::-webkit-details-marker{display:none}
 .guide>summary span,.faq summary span{font-size:25px;color:var(--action);font-weight:450}
-details[open]>summary span{transform:rotate(45deg)}
+:is(.faq,.guide) details[open]>summary span,.guide[open]>summary span{transform:rotate(45deg)}
 .safety-grid{grid-template-columns:1.05fr 1fr;gap:4%;align-items:start;border-top:1px solid var(--line);padding:26px 0;font-size:15px;line-height:1.6}
 .safety-grid>*{min-width:0}
 .safety-grid h3{font-size:23px}
@@ -307,3 +311,31 @@ footer{background:#091629}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Catalogue challenges */
+html:has(#challenge[open]){overflow:hidden}
+#challenge{width:min(500px,100% - 28px);max-height:90dvh;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border:0;border-radius:21px;box-shadow:0 20px 90px #03102855;padding:0}
+#challenge::backdrop{background:rgb(5 16 37 / 67%);backdrop-filter:blur(5px)}
+.challenge-inner{display:grid;gap:18px;padding:clamp(18px,4vw,30px);border-top:6px solid var(--shade)}
+.challenge-top,.challenge-top span,.challenge-actions{display:flex;align-items:center;gap:10px}
+.challenge-top{justify-content:space-between}
+.challenge-top span{background:var(--shade);color:var(--deep);font-size:13px;font-weight:650;border-radius:24px;padding:9px 14px}
+.challenge-top button{border-radius:50%;width:40px;height:40px;font-size:25px;background:var(--sub)}
+.challenge-top button:hover{background:var(--shade);color:var(--deep)}
+#challenge-title{font-size:clamp(24px,5vw,34px);overflow-wrap:anywhere}
+.challenge-image{position:relative;display:grid;place-items:center;background:var(--sub);border-radius:14px;overflow:hidden}
+.challenge-image img{width:100%;height:min(26dvh,240px);object-fit:contain}
+.challenge-image svg{position:absolute;right:6px;top:6px;background:var(--surface);border-radius:50%;width:30px;height:30px;padding:6px}
+.challenge-question{background:var(--sub);border-radius:14px;padding:20px}
+.challenge-question>span{display:block;color:var(--action);font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-bottom:8px}
+.challenge-question>p{font-weight:580;color:var(--ink);font-size:17px;line-height:1.5}
+.challenge-question summary{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--action);font-weight:650;font-size:15px;padding:6px 0}
+.challenge-question summary:before{content:"+";font-size:20px}
+.challenge-question details[open] summary:before{content:"−"}
+.challenge-question details[open] summary span:first-child,.challenge-question details:not([open]) summary span:last-child{display:none}
+.challenge-question details p{font-size:15px;margin-top:6px}
+.challenge-actions{flex-wrap:wrap;gap:14px;justify-content:space-between}
+.challenge-actions .button{background:var(--blue);color:white;font-size:14px;padding:14px 16px}
+.challenge-actions .button:hover{background:#163195}
+.challenge-actions .text-link{color:var(--action)}
+#pendulo{scroll-margin-top:28px}

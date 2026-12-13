@@ -1,0 +1,892 @@
+{
+  "projectile": {
+    "pt": [
+      "Que forma tem a trajectória de uma bola lançada obliquamente?",
+      "Sem resistência do ar e com gravidade constante, é uma parábola."
+    ],
+    "en": [
+      "What path does a ball follow when thrown at an angle?",
+      "With constant gravity and no air resistance, it follows a parabola."
+    ]
+  },
+  "pendulum": {
+    "pt": [
+      "Se o fio ficar quatro vezes mais comprido, o período também quadruplica?",
+      "O período duplica. Mantendo o ângulo inicial, é proporcional à raiz quadrada do comprimento."
+    ],
+    "en": [
+      "If the string is four times longer, does the period quadruple?",
+      "It doubles. At the same release angle, the period scales with the square root of the length."
+    ]
+  },
+  "spring-mass": {
+    "pt": [
+      "O que muda ao prender uma massa maior à mesma mola?",
+      "A oscilação fica mais lenta. Uma massa quatro vezes maior duplica o período ideal."
+    ],
+    "en": [
+      "What changes when a heavier mass is attached to the same spring?",
+      "It oscillates more slowly. Four times the mass doubles the ideal period."
+    ]
+  },
+  "inclined-plane": {
+    "pt": [
+      "Em que rampa ganha mais velocidade por segundo um bloco sem atrito?",
+      "Na mais inclinada. Uma parte maior da força gravítica actua ao longo da rampa."
+    ],
+    "en": [
+      "On which frictionless ramp does a block gain speed faster?",
+      "On the steeper one. More of the gravitational force acts along the slope."
+    ]
+  },
+  "collisions": {
+    "pt": [
+      "Duas bolas iguais colidem de frente. Uma estava parada. E depois?",
+      "Numa colisão perfeitamente elástica, trocam de velocidades. A primeira pára e a segunda avança."
+    ],
+    "en": [
+      "Two identical balls collide head-on. One was at rest. What happens next?",
+      "In a perfectly elastic collision they exchange velocities. The first stops and the second moves off."
+    ]
+  },
+  "circular-motion": {
+    "pt": [
+      "Há aceleração se a rapidez for constante numa circunferência?",
+      "Sim. A direcção da velocidade muda e a aceleração aponta para o centro."
+    ],
+    "en": [
+      "Is there acceleration at constant speed around a circle?",
+      "Yes. The direction of motion changes and the acceleration points towards the centre."
+    ]
+  },
+  "atwood": {
+    "pt": [
+      "Duas massas iguais pendem de uma roldana ideal. Qual desce ao largá-las do repouso?",
+      "Nenhuma. Os pesos equilibram-se e a aceleração é nula."
+    ],
+    "en": [
+      "Two equal masses hang from an ideal pulley. Which falls when released from rest?",
+      "Neither. Their weights balance and the acceleration is zero."
+    ]
+  },
+  "buoyancy": {
+    "pt": [
+      "Porque flutua o gelo na água?",
+      "O gelo é menos denso do que a água líquida. A impulsão equilibra o seu peso antes de ficar submerso por completo."
+    ],
+    "en": [
+      "Why does ice float in water?",
+      "Ice is less dense than liquid water. Buoyancy balances its weight before it is fully submerged."
+    ]
+  },
+  "heating-curve": {
+    "pt": [
+      "Porque fica horizontal parte da curva de aquecimento do gelo puro?",
+      "Durante a fusão, a pressão constante, a energia transforma gelo em água sem elevar a temperatura."
+    ],
+    "en": [
+      "Why is part of the heating curve of pure ice flat?",
+      "During melting at constant pressure, energy turns ice into water without raising the temperature."
+    ]
+  },
+  "ideal-gas": {
+    "pt": [
+      "O que acontece à pressão se a temperatura absoluta duplicar num recipiente rígido e fechado?",
+      "Num gás ideal, a pressão duplica porque o volume e a quantidade de gás se mantêm."
+    ],
+    "en": [
+      "What happens if absolute temperature doubles in a sealed rigid container?",
+      "For an ideal gas, pressure doubles because volume and the amount of gas stay fixed."
+    ]
+  },
+  "waves": {
+    "pt": [
+      "Duplicas a frequência sem alterar a velocidade da onda. E a distância entre cristas?",
+      "Fica reduzida a metade. Essa distância é o comprimento de onda."
+    ],
+    "en": [
+      "Double the frequency without changing wave speed. What happens to the distance between crests?",
+      "It halves. This distance is the wavelength."
+    ]
+  },
+  "doppler": {
+    "pt": [
+      "Quando uma ambulância se aproxima, ouves um som mais agudo ou mais grave?",
+      "Mais agudo. As frentes de onda chegam com intervalos menores."
+    ],
+    "en": [
+      "Does an approaching ambulance sound higher or lower in pitch?",
+      "Higher. The wavefronts reach you at shorter intervals."
+    ]
+  },
+  "refraction": {
+    "pt": [
+      "Para que lado se desvia um raio oblíquo ao entrar do ar na água?",
+      "Aproxima-se da normal, a linha perpendicular à superfície."
+    ],
+    "en": [
+      "Which way does an oblique ray bend as it travels from air into water?",
+      "Towards the normal, the line perpendicular to the surface."
+    ]
+  },
+  "lens": {
+    "pt": [
+      "Onde se encontram os raios paralelos ao eixo de uma lente convergente ideal?",
+      "No foco, do outro lado da lente."
+    ],
+    "en": [
+      "Where do rays parallel to the axis of an ideal converging lens meet?",
+      "At the focal point on the other side of the lens."
+    ]
+  },
+  "orbits-3d": {
+    "pt": [
+      "Qual dos dois satélites em órbita circular do mesmo planeta demora mais a dar uma volta?",
+      "O mais distante. Percorre uma órbita maior e move-se mais devagar."
+    ],
+    "en": [
+      "Which of two satellites in circular orbits around the same planet takes longer to complete one orbit?",
+      "The more distant one. Its orbit is larger and its speed is lower."
+    ]
+  },
+  "circuit-builder": {
+    "pt": [
+      "Uma lâmpada acende se estiver ligada a um só pólo da pilha?",
+      "Não. A corrente precisa de um caminho fechado entre os dois pólos."
+    ],
+    "en": [
+      "Will a bulb light if connected to only one terminal of a battery?",
+      "No. Current needs a complete path between both terminals."
+    ]
+  },
+  "ohms-law": {
+    "pt": [
+      "Que corrente atravessa uma resistência de 3 Ω com uma tensão de 6 V?",
+      "2 A. Pela lei de Ohm, divide-se a tensão pela resistência."
+    ],
+    "en": [
+      "What current flows through a 3 Ω resistor with 6 V across it?",
+      "2 A. By Ohm’s law, divide voltage by resistance."
+    ]
+  },
+  "series-circuit": {
+    "pt": [
+      "Duas resistências em série têm a mesma corrente?",
+      "Sim. Há um único caminho para a corrente."
+    ],
+    "en": [
+      "Do two resistors in series carry the same current?",
+      "Yes. There is only one path for current."
+    ]
+  },
+  "parallel-circuit": {
+    "pt": [
+      "O que têm em comum dois ramos em paralelo?",
+      "A tensão é igual nos dois ramos porque estão ligados aos mesmos dois pontos."
+    ],
+    "en": [
+      "What do two parallel branches have in common?",
+      "Both have the same voltage because they connect to the same two points."
+    ]
+  },
+  "series-parallel": {
+    "pt": [
+      "Dois resistores de 4 Ω em paralelo estão em série com um de 3 Ω. Qual é o total?",
+      "5 Ω. O par em paralelo equivale a 2 Ω, aos quais se somam 3 Ω."
+    ],
+    "en": [
+      "Two 4 Ω resistors in parallel are in series with a 3 Ω resistor. What is the total?",
+      "5 Ω. The parallel pair gives 2 Ω, then add 3 Ω."
+    ]
+  },
+  "switch-lamps": {
+    "pt": [
+      "Se abrires o interruptor de um ramo, a lâmpada do outro ramo em paralelo apaga-se?",
+      "Continua acesa se o seu caminho até à fonte permanecer fechado."
+    ],
+    "en": [
+      "If you open one branch switch, does the bulb in a parallel branch go out?",
+      "It stays on if its path to the source is still complete."
+    ]
+  },
+  "voltage-divider": {
+    "pt": [
+      "Duas resistências iguais dividem 10 V em série. Quanto recebe cada uma?",
+      "5 V, sem outra carga ligada ao ponto médio."
+    ],
+    "en": [
+      "Two identical series resistors divide 10 V. What is the voltage across each?",
+      "5 V each, with no additional load connected to the midpoint."
+    ]
+  },
+  "potentiometer": {
+    "pt": [
+      "O que varia quando deslocas o cursor de um potenciómetro?",
+      "Muda a divisão da resistência entre os dois lados do cursor."
+    ],
+    "en": [
+      "What varies when you move a potentiometer’s wiper?",
+      "The way the total resistance is split between the two sides of the wiper."
+    ]
+  },
+  "wheatstone": {
+    "pt": [
+      "Como reconhecer uma ponte de Wheatstone equilibrada?",
+      "A diferença de potencial entre os pontos médios é zero."
+    ],
+    "en": [
+      "How can you tell a Wheatstone bridge is balanced?",
+      "The voltage between its two midpoints is zero."
+    ]
+  },
+  "kirchhoff": {
+    "pt": [
+      "Entram 3 A num nó e saem 2 A por um ramo. Quanto sai pelo único outro ramo?",
+      "1 A. A corrente total que entra é igual à que sai."
+    ],
+    "en": [
+      "3 A enters a junction and 2 A leaves through one branch. How much leaves through the only other branch?",
+      "1 A. Total current entering equals total current leaving."
+    ]
+  },
+  "thevenin": {
+    "pt": [
+      "Como representar uma rede linear resistiva vista de dois terminais?",
+      "Com uma fonte de tensão ideal em série com uma resistência equivalente."
+    ],
+    "en": [
+      "How can a linear resistive network be represented at two terminals?",
+      "By an ideal voltage source in series with an equivalent resistance."
+    ]
+  },
+  "max-power": {
+    "pt": [
+      "Quando é máxima a potência numa carga resistiva alimentada por uma fonte com resistência interna?",
+      "Quando a resistência da carga é igual à resistência interna da fonte."
+    ],
+    "en": [
+      "When does a resistive load receive maximum power from a source with internal resistance?",
+      "When the load resistance equals the internal resistance of the source."
+    ]
+  },
+  "diode": {
+    "pt": [
+      "O que acontece à corrente num díodo comum ao inverter a polaridade?",
+      "Em polarização inversa, antes da ruptura, passa apenas uma pequena corrente de fuga."
+    ],
+    "en": [
+      "What happens to current when an ordinary diode is reverse-biased?",
+      "Below breakdown, only a small leakage current flows."
+    ]
+  },
+  "led": {
+    "pt": [
+      "Para que serve a resistência em série com um LED?",
+      "Limita a corrente que passa pelo LED."
+    ],
+    "en": [
+      "Why put a resistor in series with an LED?",
+      "It limits the current through the LED."
+    ]
+  },
+  "rc-circuit": {
+    "pt": [
+      "Após uma constante de tempo, até onde carregou um condensador inicialmente vazio?",
+      "Atingiu cerca de 63% da tensão final num circuito RC ideal."
+    ],
+    "en": [
+      "How far has an initially empty capacitor charged after one time constant?",
+      "It has reached about 63% of its final voltage in an ideal RC circuit."
+    ]
+  },
+  "rl-circuit": {
+    "pt": [
+      "Porque não sobe instantaneamente a corrente numa bobina ao aplicar uma tensão constante?",
+      "A bobina opõe-se à variação da corrente por indução."
+    ],
+    "en": [
+      "Why does current through an inductor not rise instantly under a constant applied voltage?",
+      "The inductor opposes changes in current through induction."
+    ]
+  },
+  "rlc-circuit": {
+    "pt": [
+      "O que acontece à corrente na ressonância de um circuito RLC em série?",
+      "Para uma tensão de amplitude fixa, a corrente é máxima porque as reactâncias se anulam."
+    ],
+    "en": [
+      "What happens to current at resonance in a series RLC circuit?",
+      "For a fixed voltage amplitude, current peaks because the reactances cancel."
+    ]
+  },
+  "capacitor-field": {
+    "pt": [
+      "Em que sentido aponta o campo eléctrico entre as placas?",
+      "Da placa positiva para a negativa."
+    ],
+    "en": [
+      "Which way does the electric field point between the plates?",
+      "From the positive plate to the negative plate."
+    ]
+  },
+  "magnetic-field-3d": {
+    "pt": [
+      "Uma carga em movimento paralelo ao campo magnético sofre desvio magnético?",
+      "Não. A força magnética é nula nessa direcção."
+    ],
+    "en": [
+      "Does a charge moving parallel to a magnetic field experience magnetic deflection?",
+      "No. The magnetic force is zero in that direction."
+    ]
+  },
+  "fractions": {
+    "pt": [
+      "Que fracção é maior, 2/3 ou 3/5?",
+      "2/3. Com o mesmo denominador, comparamos 10/15 com 9/15."
+    ],
+    "en": [
+      "Which fraction is greater, 2/3 or 3/5?",
+      "2/3. With a common denominator we compare 10/15 and 9/15."
+    ]
+  },
+  "function-grapher": {
+    "pt": [
+      "Onde cruza o eixo horizontal o gráfico de y = 2x − 6?",
+      "Em (3, 0). No eixo horizontal, y é zero."
+    ],
+    "en": [
+      "Where does the graph of y = 2x − 6 cross the horizontal axis?",
+      "At (3, 0). On the horizontal axis, y is zero."
+    ]
+  },
+  "linear-function": {
+    "pt": [
+      "Se x aumentar uma unidade em y = 3x + 2, quanto aumenta y?",
+      "Três unidades. O declive da recta é 3."
+    ],
+    "en": [
+      "When x increases by one unit in y = 3x + 2, how much does y increase?",
+      "Three units. The slope of the line is 3."
+    ]
+  },
+  "quadratic": {
+    "pt": [
+      "Qual é o ponto mais baixo de y = (x − 2)² + 1?",
+      "O vértice (2, 1), onde o termo ao quadrado vale zero."
+    ],
+    "en": [
+      "What is the lowest point of y = (x − 2)² + 1?",
+      "The vertex (2, 1), where the squared term is zero."
+    ]
+  },
+  "exponential": {
+    "pt": [
+      "Se 2³ = 8, quanto vale o logaritmo de 8 na base 2?",
+      "3. O logaritmo indica o expoente necessário para obter 8."
+    ],
+    "en": [
+      "If 2³ = 8, what is the base-2 logarithm of 8?",
+      "3. The logarithm gives the exponent needed to obtain 8."
+    ]
+  },
+  "derivative": {
+    "pt": [
+      "Qual é o declive da tangente a y = x² em x = 3?",
+      "6. A derivada é 2x, que vale 6 nesse ponto."
+    ],
+    "en": [
+      "What is the slope of the tangent to y = x² at x = 3?",
+      "6. The derivative is 2x, which equals 6 at that point."
+    ]
+  },
+  "integral": {
+    "pt": [
+      "Qual é a área sob y = x entre 0 e 4?",
+      "8 unidades quadradas. Forma-se um triângulo com base e altura iguais a 4."
+    ],
+    "en": [
+      "What is the area under y = x from 0 to 4?",
+      "8 square units. It forms a triangle with base and height both equal to 4."
+    ]
+  },
+  "pythagoras": {
+    "pt": [
+      "Num triângulo rectângulo com catetos de 3 e 4 cm, quanto mede a hipotenusa?",
+      "5 cm. A soma dos quadrados dos catetos é 25."
+    ],
+    "en": [
+      "A right triangle has legs of 3 and 4 cm. How long is its hypotenuse?",
+      "5 cm. The sum of the squares of the legs is 25."
+    ]
+  },
+  "unit-circle": {
+    "pt": [
+      "A que ponto do círculo trigonométrico corresponde um ângulo de 90°?",
+      "(0, 1). O cosseno é zero e o seno é um."
+    ],
+    "en": [
+      "Which point on the unit circle corresponds to an angle of 90°?",
+      "(0, 1). The cosine is zero and the sine is one."
+    ]
+  },
+  "vectors": {
+    "pt": [
+      "Qual é a soma de (2, 3) com (−2, 1)?",
+      "(0, 4). Somam-se as componentes de cada eixo."
+    ],
+    "en": [
+      "What is the sum of (2, 3) and (−2, 1)?",
+      "(0, 4). Add the components along each axis."
+    ]
+  },
+  "transformations": {
+    "pt": [
+      "Onde fica o ponto (3, 2) após reflexão no eixo vertical?",
+      "Em (−3, 2). Só muda o sinal da primeira coordenada."
+    ],
+    "en": [
+      "Where does (3, 2) move after reflection across the vertical axis?",
+      "To (−3, 2). Only the sign of the first coordinate changes."
+    ]
+  },
+  "polar": {
+    "pt": [
+      "Um ponto está a 2 unidades da origem num ângulo de 180°. Quais são as suas coordenadas cartesianas?",
+      "(−2, 0). Fica sobre o semieixo negativo de x."
+    ],
+    "en": [
+      "A point lies 2 units from the origin at 180°. What are its Cartesian coordinates?",
+      "(−2, 0). It lies on the negative x-axis."
+    ]
+  },
+  "surface-3d": {
+    "pt": [
+      "Que curva aparece ao cortar a superfície z = x² + y² pelo plano z = 4?",
+      "Uma circunferência de raio 2, pois x² + y² = 4."
+    ],
+    "en": [
+      "What curve appears when the plane z = 4 cuts the surface z = x² + y²?",
+      "A circle of radius 2, since x² + y² = 4."
+    ]
+  },
+  "dice": {
+    "pt": [
+      "Qual é a probabilidade de sair um número par num dado equilibrado de seis faces?",
+      "1/2. Três das seis faces têm números pares."
+    ],
+    "en": [
+      "What is the chance of rolling an even number on a fair six-sided die?",
+      "1/2. Three of its six faces have even numbers."
+    ]
+  },
+  "normal-distribution": {
+    "pt": [
+      "O que acontece à curva normal quando aumenta o desvio padrão e a média se mantém?",
+      "Fica mais larga e mais baixa, com o centro no mesmo lugar."
+    ],
+    "en": [
+      "What happens to a normal curve when the standard deviation increases but the mean stays fixed?",
+      "It becomes wider and lower with the same centre."
+    ]
+  },
+  "states-of-matter": {
+    "pt": [
+      "Qual dos três estados comuns ocupa todo o volume disponível num recipiente fechado?",
+      "O gasoso. As partículas espalham-se por todo o recipiente."
+    ],
+    "en": [
+      "Which of the three common states fills the available volume of a closed container?",
+      "Gas. Its particles spread throughout the container."
+    ]
+  },
+  "boyle": {
+    "pt": [
+      "Se o volume de uma quantidade fixa de gás ideal cair para metade a temperatura constante, o que ocorre à pressão?",
+      "Duplica. O produto da pressão pelo volume mantém-se constante."
+    ],
+    "en": [
+      "If the volume of a fixed amount of ideal gas halves at constant temperature, what happens to pressure?",
+      "It doubles. The product of pressure and volume stays constant."
+    ]
+  },
+  "build-atom": {
+    "pt": [
+      "Um átomo neutro tem seis protões. Quantos electrões possui?",
+      "Seis. As cargas positivas e negativas equilibram-se."
+    ],
+    "en": [
+      "A neutral atom has six protons. How many electrons does it have?",
+      "Six. Positive and negative charges balance."
+    ]
+  },
+  "periodic-table": {
+    "pt": [
+      "O que indica o número atómico de um elemento?",
+      "O número de protões no núcleo de cada átomo desse elemento."
+    ],
+    "en": [
+      "What does an element’s atomic number tell you?",
+      "The number of protons in the nucleus of each atom of that element."
+    ]
+  },
+  "molecule-3d": {
+    "pt": [
+      "A molécula de água é linear ou angular?",
+      "Angular. Os dois átomos de hidrogénio formam um ângulo de cerca de 104,5° com o oxigénio no vértice."
+    ],
+    "en": [
+      "Is a water molecule straight or bent?",
+      "Bent. The two hydrogen atoms form an angle of about 104.5° with oxygen at the vertex."
+    ]
+  },
+  "flame-test": {
+    "pt": [
+      "Por que razão alguns elementos emitem cores diferentes quando aquecidos?",
+      "Cada elemento tem níveis de energia próprios. As transições entre níveis emitem luz de comprimentos de onda característicos."
+    ],
+    "en": [
+      "Why do some elements emit different colours when heated?",
+      "Each element has its own energy levels. Transitions between levels emit light at characteristic wavelengths."
+    ]
+  },
+  "balancing": {
+    "pt": [
+      "O que deve ser igual nos dois membros de uma equação química acertada?",
+      "O número de átomos de cada elemento. Os coeficientes mudam, as fórmulas mantêm-se."
+    ],
+    "en": [
+      "What must match on both sides of a balanced chemical equation?",
+      "The number of atoms of each element. Coefficients change while formulas stay the same."
+    ]
+  },
+  "stoichiometry": {
+    "pt": [
+      "Como identificas o reagente limitante numa reacção completa?",
+      "É o reagente que permite formar a menor quantidade de produto segundo a equação acertada."
+    ],
+    "en": [
+      "How do you identify the limiting reactant in a complete reaction?",
+      "It is the reactant that can form the smallest amount of product according to the balanced equation."
+    ]
+  },
+  "reaction-rates": {
+    "pt": [
+      "Como se reconhece no gráfico a fase de formação mais rápida de um produto?",
+      "Na curva da quantidade de produto em função do tempo, é o trecho de maior declive positivo."
+    ],
+    "en": [
+      "How do you identify the fastest product formation on a graph?",
+      "On a product amount versus time graph, find the steepest positive slope."
+    ]
+  },
+  "equilibrium": {
+    "pt": [
+      "No equilíbrio químico, as reacções param?",
+      "Continuam nos dois sentidos à mesma velocidade. As concentrações permanecem constantes."
+    ],
+    "en": [
+      "Do reactions stop at chemical equilibrium?",
+      "They continue at the same rate in both directions. Concentrations remain constant."
+    ]
+  },
+  "precipitation": {
+    "pt": [
+      "Que sinal visual pode indicar uma reacção de precipitação?",
+      "O aparecimento de um sólido pouco solúvel que pode tornar a mistura turva."
+    ],
+    "en": [
+      "What visible sign may indicate a precipitation reaction?",
+      "A poorly soluble solid appears and can make the mixture cloudy."
+    ]
+  },
+  "calorimetry": {
+    "pt": [
+      "Com a mesma energia recebida, qual aquece mais, um ou dois litros de água?",
+      "Um litro. Sem perdas ou mudanças de estado, a subida de temperatura é o dobro."
+    ],
+    "en": [
+      "Given the same energy, which warms more, one or two litres of water?",
+      "One litre. With no losses or changes of state, its temperature rises twice as much."
+    ]
+  },
+  "electrochemical-cell": {
+    "pt": [
+      "Em que sentido circulam os electrões no circuito externo de uma pilha?",
+      "Do ânodo, onde ocorre oxidação, para o cátodo, onde ocorre redução."
+    ],
+    "en": [
+      "Which way do electrons travel in the external circuit of a galvanic cell?",
+      "From the anode, where oxidation occurs, to the cathode, where reduction occurs."
+    ]
+  },
+  "electrolysis": {
+    "pt": [
+      "Que transformação de energia ocorre na electrólise?",
+      "A energia eléctrica permite uma transformação química que não ocorreria espontaneamente nessas condições."
+    ],
+    "en": [
+      "What energy conversion occurs in electrolysis?",
+      "Electrical energy drives a chemical change that would not occur spontaneously under those conditions."
+    ]
+  },
+  "ph-scale": {
+    "pt": [
+      "Qual é mais ácida, uma solução de pH 3 ou de pH 5?",
+      "A de pH 3. A actividade dos iões de hidrogénio é 100 vezes maior."
+    ],
+    "en": [
+      "Which is more acidic, a solution at pH 3 or pH 5?",
+      "The one at pH 3. Its hydrogen ion activity is 100 times greater."
+    ]
+  },
+  "titration": {
+    "pt": [
+      "O ponto de equivalência corresponde sempre a pH 7?",
+      "Não. Depende da força do ácido e da base envolvidos."
+    ],
+    "en": [
+      "Is the equivalence point always at pH 7?",
+      "No. It depends on the strengths of the acid and base involved."
+    ]
+  },
+  "molarity": {
+    "pt": [
+      "Que concentração corresponde a 0,5 mol de soluto em 2 L de solução?",
+      "0,25 mol/L. Divide-se a quantidade de soluto pelo volume de solução."
+    ],
+    "en": [
+      "What is the concentration of 0.5 mol of solute in 2 L of solution?",
+      "0.25 mol/L. Divide the amount of solute by the volume of solution."
+    ]
+  },
+  "dilution": {
+    "pt": [
+      "O volume de uma solução triplica sem alterar a quantidade de soluto. E a concentração?",
+      "Fica igual a um terço da concentração inicial."
+    ],
+    "en": [
+      "A solution’s volume triples with the same amount of solute. What happens to concentration?",
+      "It falls to one third of its original value."
+    ]
+  },
+  "cell-3d": {
+    "pt": [
+      "Em que estrutura da célula animal se encontra a maior parte do ADN?",
+      "No núcleo. As mitocôndrias também possuem uma pequena quantidade de ADN."
+    ],
+    "en": [
+      "Where is most of the DNA in an animal cell found?",
+      "In the nucleus. Mitochondria also contain a small amount of DNA."
+    ]
+  },
+  "osmosis": {
+    "pt": [
+      "A água atravessa uma membrana que retém o soluto. Para que lado é o fluxo líquido inicial, a igual pressão?",
+      "Para o lado com maior concentração do mesmo soluto."
+    ],
+    "en": [
+      "Water crosses a membrane that blocks a solute. At equal pressure, which way is the initial net flow?",
+      "Towards the side with a higher concentration of the same solute."
+    ]
+  },
+  "mitosis": {
+    "pt": [
+      "Em que fase da mitose os cromossomas se alinham no centro da célula?",
+      "Na metáfase. Na anáfase, as cromátides irmãs separam-se."
+    ],
+    "en": [
+      "In which phase of mitosis do chromosomes align at the centre of the cell?",
+      "Metaphase. Sister chromatids separate in anaphase."
+    ]
+  },
+  "photosynthesis": {
+    "pt": [
+      "De onde vem o carbono usado pelas plantas para formar açúcares?",
+      "Do dióxido de carbono que a planta absorve durante a fotossíntese."
+    ],
+    "en": [
+      "Where does the carbon in plant sugars come from?",
+      "From carbon dioxide taken in during photosynthesis."
+    ]
+  },
+  "respiration": {
+    "pt": [
+      "As plantas também realizam respiração celular durante o dia?",
+      "Sim. As células vivas precisam de energia tanto de dia como de noite."
+    ],
+    "en": [
+      "Do plants also carry out cellular respiration during the day?",
+      "Yes. Living cells need energy both day and night."
+    ]
+  },
+  "dna-3d": {
+    "pt": [
+      "Que base se liga à adenina na dupla hélice do ADN?",
+      "A timina. O outro par habitual é formado por citosina e guanina."
+    ],
+    "en": [
+      "Which base pairs with adenine in the DNA double helix?",
+      "Thymine. The other usual pair is cytosine and guanine."
+    ]
+  },
+  "punnett": {
+    "pt": [
+      "Num cruzamento Aa × Aa, qual é a probabilidade de obter aa?",
+      "1/4. Uma das quatro combinações igualmente prováveis é aa."
+    ],
+    "en": [
+      "In an Aa × Aa cross, what is the probability of aa?",
+      "1/4. One of the four equally likely combinations is aa."
+    ]
+  },
+  "heart": {
+    "pt": [
+      "Que cavidade do coração envia o sangue para os pulmões?",
+      "O ventrículo direito, através da artéria pulmonar."
+    ],
+    "en": [
+      "Which chamber of the heart sends blood to the lungs?",
+      "The right ventricle, through the pulmonary artery."
+    ]
+  },
+  "predator-prey": {
+    "pt": [
+      "Porque pode o pico de predadores surgir depois do pico de presas?",
+      "Há mais alimento disponível, mas o aumento do número de predadores leva tempo."
+    ],
+    "en": [
+      "Why might predator numbers peak after prey numbers?",
+      "More food is available, but the predator population takes time to grow."
+    ]
+  },
+  "sandbox": {
+    "pt": [
+      "O que muda quando uma bola bate de frente numa parede fixa e ressalta sem perder energia?",
+      "A velocidade inverte o sentido e a rapidez mantém-se."
+    ],
+    "en": [
+      "What changes when a ball hits a fixed wall head-on and bounces without losing energy?",
+      "Its direction reverses while its speed stays the same."
+    ]
+  },
+  "inclined-plane-3d": {
+    "pt": [
+      "Ao rodar apenas o ponto de vista, muda a inclinação real da rampa?",
+      "Não. Muda a perspectiva, mas a rampa mantém o ângulo com a horizontal."
+    ],
+    "en": [
+      "Does moving just the viewpoint change the actual slope of the ramp?",
+      "No. The perspective changes, but the angle to the horizontal stays the same."
+    ]
+  },
+  "geometry-bench": {
+    "pt": [
+      "Se duplicares os lados de um quadrado, o que acontece à área?",
+      "Quadruplica. A área é o quadrado da medida do lado."
+    ],
+    "en": [
+      "What happens to the area of a square if you double its side length?",
+      "It quadruples. Area is the square of the side length."
+    ]
+  },
+  "chemistry-bench": {
+    "pt": [
+      "A 25 °C, como distingues uma solução aquosa ácida de uma básica pelo pH?",
+      "A ácida tem pH inferior a 7 e a básica tem pH superior a 7."
+    ],
+    "en": [
+      "At 25 °C, how can pH distinguish an acidic aqueous solution from a basic one?",
+      "An acidic solution has a pH below 7 and a basic one has a pH above 7."
+    ]
+  },
+  "microscope": {
+    "pt": [
+      "O que acontece ao campo de visão quando aumentas a ampliação da objectiva?",
+      "Vês uma área menor da amostra, com os detalhes ampliados."
+    ],
+    "en": [
+      "What happens to the field of view as objective magnification increases?",
+      "You see a smaller area of the specimen with larger details."
+    ]
+  },
+  "galton-board": {
+    "pt": [
+      "Porque acabam mais bolas no centro de um tabuleiro de Galton simétrico?",
+      "Há mais caminhos que levam ao centro do que aos extremos."
+    ],
+    "en": [
+      "Why do more balls land near the middle of a symmetric Galton board?",
+      "More paths lead to the middle than to the edges."
+    ]
+  },
+  "data-lab": {
+    "pt": [
+      "Qual é a mediana de 2, 4, 6, 8 e 100?",
+      "6. É o valor central dos dados ordenados, mesmo com o valor extremo de 100."
+    ],
+    "en": [
+      "What is the median of 2, 4, 6, 8 and 100?",
+      "6. It is the middle value of the ordered data, even with the extreme value of 100."
+    ]
+  },
+  "studio": {
+    "pt": [
+      "Como podes descobrir qual das variáveis alterou o resultado da tua experiência?",
+      "Compara duas versões em que apenas uma variável muda e regista a diferença."
+    ],
+    "en": [
+      "How can you tell which variable changed your experiment’s outcome?",
+      "Compare two versions where only one variable changes and record the difference."
+    ]
+  },
+  "gravity-force": {
+    "pt": [
+      "E se a distância entre os centros de duas esferas uniformes duplicar?",
+      "A força gravítica passa para um quarto, mantendo as mesmas massas."
+    ],
+    "en": [
+      "What if the distance between the centres of two uniform spheres doubles?",
+      "Gravitational force falls to a quarter if their masses stay the same."
+    ]
+  },
+  "wave-interference": {
+    "pt": [
+      "O que acontece quando duas cristas iguais coincidem numa corda ideal?",
+      "Os deslocamentos somam-se. Nesse instante, a altura da crista duplica."
+    ],
+    "en": [
+      "What happens when two equal crests meet on an ideal string?",
+      "Their displacements add. At that instant the crest is twice as high."
+    ]
+  },
+  "radioactive-decay": {
+    "pt": [
+      "Que fracção de uma população inicial de núcleos instáveis resta, em média, após duas meias-vidas?",
+      "Um quarto. Após a primeira resta metade e após a segunda resta metade dessa metade."
+    ],
+    "en": [
+      "What fraction of unstable nuclei remains on average after two half-lives?",
+      "One quarter. Half remains after the first interval and half of that after the second."
+    ]
+  },
+  "skate-park": {
+    "pt": [
+      "Em que ponto da pista é maior a rapidez de um patinador sem atrito?",
+      "No ponto mais baixo, onde a energia potencial gravítica é mínima."
+    ],
+    "en": [
+      "Where on a frictionless track is a skater moving fastest?",
+      "At the lowest point, where gravitational potential energy is lowest."
+    ]
+  },
+  "natural-selection": {
+    "pt": [
+      "Quando pode uma característica hereditária tornar-se mais comum numa população?",
+      "Quando, nesse ambiente, os indivíduos que a possuem deixam em média mais descendentes que a herdam."
+    ],
+    "en": [
+      "When can an inherited trait become more common in a population?",
+      "When individuals with that trait leave more offspring on average that inherit it in that environment."
+    ]
+  }
+}

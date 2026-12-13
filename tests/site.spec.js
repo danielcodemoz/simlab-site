@@ -284,24 +284,24 @@ for (const lang of ["pt", "en"]) {
   });
 }
 
-test("visible gallery advances every six seconds, supports pause, and Studio autoplays silently", async ({
+test("visible gallery advances every two seconds, supports pause, and Studio autoplays silently", async ({
   page,
 }) => {
   await page.goto("/");
   await page.locator(".preview-main").scrollIntoViewIfNeeded();
-  await page.mouse.move(0, 0);
+  await page.locator('.preview-main img').hover();
   const selected = () =>
     page
       .locator('[data-preview][aria-pressed="true"]')
       .getAttribute("data-preview");
   const initial = await selected();
-  await expect.poll(selected, { timeout: 8000 }).not.toBe(initial);
+  await expect.poll(selected, { timeout: 3400 }).not.toBe(initial);
   await page.locator("#gallery-motion").click();
   const paused = await selected();
-  await page.waitForTimeout(6200);
+  await page.waitForTimeout(2400);
   expect(await selected()).toBe(paused);
   await page.locator("#gallery-motion").click();
-  await expect.poll(selected, { timeout: 8000 }).not.toBe(paused);
+  await expect.poll(selected, { timeout: 3400 }).not.toBe(paused);
   const video = page.locator(".studio video");
   await video.scrollIntoViewIfNeeded();
   await expect
@@ -373,4 +373,28 @@ test("pendulum changes period and can be reset without autoplay", async ({ page 
   await expect(period).toHaveText(initial);
   await page.locator('[data-quick="physics"]').click();
   await expect(page.locator('[data-filter="physics"]')).toHaveAttribute("aria-pressed", "true");
+});
+
+test("starts the pendulum automatically unless motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const bob = page.locator("#swing g");
+  const start = await bob.getAttribute("transform");
+  await expect(bob).not.toHaveAttribute("transform", start);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("#run")).toHaveAccessibleName("Iniciar pêndulo");
+});
+
+test("catalogue opens challenges and preserves the search on dismissal", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#search").fill("moleculas");
+  const result = page.locator(".result");
+  await result.click();
+  const dialog = page.getByRole("dialog", { name: "Moléculas em 3D" });
+  await expect(dialog).toBeVisible();
+  await dialog.locator("summary").click();
+  await expect(dialog.locator("details p")).toContainText("104,5°");
+  await page.keyboard.press("Escape");
+  await expect(result).toBeFocused();
+  await expect(page.locator("#search")).toHaveValue("moleculas");
 });

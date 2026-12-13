@@ -19,6 +19,7 @@ import {
   Sun,
   Moon,
 } from "lucide";
+import challenges from "./challenges.json";
 import catalogue from "./catalogue.json";
 import downloads from "./downloads.json";
 const icons = {
@@ -59,13 +60,13 @@ colorPreference.addEventListener("change", ({ matches }) => {
 let cardObserver;
 let motionCleanup = () => {};
 let galleryPaused = false;
-let updateGalleryToggle = () => {};
+let restartGallery = () => {};
 const manuallyPausedVideos = new WeakSet();
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 motionPreference.addEventListener("change", () => setupMotion());
 function platformIcon(key) {
   return key === "appimage"
-    ? '<svg viewBox="0 0 32 32" aria-hidden="true" class="os-icon"><ellipse cx="16" cy="18" rx="9" ry="12" fill="currentColor"/><ellipse cx="16" cy="20" rx="6" ry="8" fill="var(--os-belly, #fff)"/><circle cx="13" cy="10" r="2" fill="white"/><circle cx="19" cy="10" r="2" fill="white"/><circle cx="13" cy="10" r=".8" fill="#14213d"/><circle cx="19" cy="10" r=".8" fill="#14213d"/><path d="m12 14 4-3 4 3-4 3ZM5 29l7-4 3 5H5Zm22 0-7-4-3 5h10Z" fill="#f3b828"/></svg>'
+    ? '<svg viewBox="0 0 32 32" aria-hidden="true" class="os-icon"><path fill="currentColor" fill-rule="evenodd" d="M16 1C11 1 9 4 9 9c0 4-5 8-6 13l3 1c-2 1-3 3-5 6l10 2 2-2h6l2 2 10-2c-2-3-3-5-5-6l3-1c-1-5-6-9-6-13 0-5-2-8-7-8Zm-3 5a1.5 2 0 1 0 .01 0Zm6 0a1.5 2 0 1 0 .01 0ZM12 11l4-2 4 2-4 3Zm-1 3c-1 2-3 5-3 9 3 0 4 2 5 4h6c1-2 2-4 5-4 0-4-2-7-3-9l-5 3Z"/></svg>'
     : '<svg viewBox="0 0 32 32" aria-hidden="true" class="os-icon"><path fill="currentColor" d="M2 5 14 3v12H2Zm14-2 14-2v14H16ZM2 17h12v12L2 27Zm14 0h14v14l-14-2Z"/></svg>';
 }
 function setupMotion() {
@@ -74,10 +75,10 @@ function setupMotion() {
   const toggle = document.querySelector("#gallery-motion");
   if (!gallery || !toggle) return;
   let visible = false;
-  let hovering = false;
+  let timer;
   const reduced = motionPreference.matches;
   const buttons = [...document.querySelectorAll("[data-preview]")];
-  updateGalleryToggle = () => {
+  const updateGalleryToggle = () => {
     toggle.textContent =
       galleryPaused || reduced
         ? t("Reproduzir galeria", "Play gallery")
@@ -90,45 +91,29 @@ function setupMotion() {
     toggle.disabled = reduced;
     toggle.setAttribute("aria-pressed", String(!galleryPaused && !reduced));
   };
+  const advance = () => {
+    const index = buttons.findIndex(b => b.getAttribute("aria-pressed") === "true");
+    buttons[(index + 1) % buttons.length].onclick();
+  };
+  // Give each slide a full two seconds, even on entry or manual selection.
+  restartGallery = () => {
+    clearInterval(timer);
+    if (visible && !reduced && !galleryPaused && !document.hidden) {
+      timer = setInterval(advance, 2000);
+    }
+  };
   updateGalleryToggle();
   toggle.onclick = () => {
     galleryPaused = !galleryPaused;
     updateGalleryToggle();
+    restartGallery();
   };
-  const enter = () => {
-    hovering = true;
-  };
-  const leave = () => {
-    hovering = false;
-  };
-  gallery.addEventListener("mouseenter", enter);
-  gallery.addEventListener("mouseleave", leave);
-  const galleryObserver = new IntersectionObserver(
-    (entries) => {
-      visible =
-        entries[0].isIntersecting && entries[0].intersectionRatio >= 0.3;
-    },
-    { threshold: 0.3 },
-  );
+  const galleryObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+    restartGallery();
+  }, { threshold: 0.3 });
   galleryObserver.observe(gallery);
-  const timer = setInterval(() => {
-    if (
-      !visible ||
-      reduced ||
-      galleryPaused ||
-      hovering ||
-      document.hidden ||
-      gallery.contains(document.activeElement) ||
-      document.activeElement.matches(
-        ".gallery-controls :focus-visible, #gallery-motion:focus-visible",
-      )
-    )
-      return;
-    const index = buttons.findIndex(
-      (b) => b.getAttribute("aria-pressed") === "true",
-    );
-    buttons[(index + 1) % buttons.length].onclick();
-  }, 6000);
+  document.addEventListener("visibilitychange", restartGallery);
   const video = document.querySelector(".studio video");
   let videoVisible = false;
   let autoPausing = false;
@@ -181,8 +166,7 @@ function setupMotion() {
     videoObserver.disconnect();
     video.removeEventListener("pause", onPause);
     video.removeEventListener("play", onPlay);
-    gallery.removeEventListener("mouseenter", enter);
-    gallery.removeEventListener("mouseleave", leave);
+    document.removeEventListener("visibilitychange", restartGallery);
     document.removeEventListener("visibilitychange", hide);
   };
 }
@@ -404,11 +388,14 @@ function mountPendulum() {
   range.oninput = update;
   el("#reset").onclick = () => {phase=0; range.value="1"; update(); setPlaying(false)};
   update();
-  setPlaying(false);
+  const followMotion = () => setPlaying(!motionPreference.matches);
+  followMotion();
+  motionPreference.addEventListener("change", followMotion);
   const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
   observer.observe(swing.ownerSVGElement);
   document.addEventListener("visibilitychange",sync);
   disposePendulum = () => {
+    motionPreference.removeEventListener("change", followMotion);
     cancelAnimationFrame(frame);
     observer.disconnect();
     document.removeEventListener("visibilitychange",sync);
@@ -459,7 +446,7 @@ function render() {
     <div class="hero-buttons"><a class="button" href="#download">${icon("download")} ${t("Obter o SimLab","Get SimLab")}</a><a class="text-link" href="#explorar">${t("Ver catálogo","View catalogue")} ${icon("arrow-right")}</a></div>
     <div class="hero-note">${icon("wifi-off")} ${t("Windows e Linux · Português e inglês","Windows and Linux · Portuguese and English")}</div>
   </div>
-  <div class="hero-lab">
+  <div class="hero-lab" id="pendulo">
     <div class="lab-heading"><h2>${t("Pêndulo simples","Simple pendulum")}</h2><span>${t("Demonstração","Live demo")}</span></div>
     <svg class="orb" viewBox="0 0 630 405" aria-label="${t("Pêndulo simples em movimento", "Simple pendulum in motion")}" role="img">
 <defs><pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".95" fill="#9bccff" opacity=".36"/></pattern>
@@ -499,7 +486,7 @@ function render() {
       </div>
       <p id="result-count" aria-live="polite"></p><div id="results"></div>
       <button id="show-all" aria-controls="results" aria-expanded="false" class="text-link"></button>
-      <p class="catalogue-note">${t("As experiências do catálogo abrem na aplicação para computador.","Catalogue experiences open in the desktop app.")}</p>
+      <p class="catalogue-note">${t("Escolhe uma experiência para resolver um desafio. As simulações completas estão na aplicação.","Choose an experiment for a quick challenge. Full simulations are in the desktop app.")}</p>
     </div>
   </div>
 </section>
@@ -602,8 +589,10 @@ ${renderInstallerSafety()}
   <a href="#explorar">${t("Catálogo","Catalogue")}</a>
   <a href="#download">${t("Transferências","Downloads")}</a>
   <a href="#">${t("Topo","Top")} ↑</a>
-</div></footer>`;
+</div></footer>
+<dialog id="challenge" aria-labelledby="challenge-title"></dialog>`;
   mountPendulum();
+  bindChallenges();
   document.querySelectorAll("img[data-capture]").forEach((img) => {
     if (img.closest("a")) return;
     const link = document.createElement("a");
@@ -797,10 +786,7 @@ ${renderInstallerSafety()}
   document.querySelectorAll("[data-preview]").forEach(
     (b) =>
       (b.onclick = (event) => {
-        if (event) {
-          galleryPaused = true;
-          updateGalleryToggle();
-        }
+        if (event) restartGallery();
         document
           .querySelectorAll("[data-preview]")
           .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -830,6 +816,54 @@ ${renderInstallerSafety()}
       }),
   );
 }
+function bindChallenges() {
+  const dialog = document.querySelector("#challenge");
+  const results = document.querySelector("#results");
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target.closest("[data-dismiss], a[href^='#']")) {
+      dialog.close();
+    }
+  });
+  results.addEventListener("click", (event) => {
+    const item = event.target.closest("[data-experiment]");
+    if (!item) return;
+    const entry = searchIndex.find(e => e.id === item.dataset.experiment);
+    const { id, cat, dim } = entry;
+    const [question, answer] = challenges[id][lang];
+    const subject = cats[cat];
+    const hasImage = id === "studio" || Array.from(document.querySelectorAll("[data-preview]"))
+      .some(b => b.dataset.preview === id);
+    const title = escapeHtml(entry[lang]);
+    const demo = id === "pendulum"
+      ? ["#pendulo", t("Experimentar o pêndulo", "Try the pendulum")]
+      : id === "studio" ? ["#estudio", t("Ver o Estúdio", "Watch the studio demo")] : null;
+    dialog.className = cat;
+    dialog.innerHTML = `<div class="challenge-inner">
+      <div class="challenge-top">
+        <span>${icon(subject[2])} ${t(subject[0], subject[1])} · ${escapeHtml(dim)}</span>
+        <button type="button" data-dismiss autofocus aria-label="${t("Fechar","Close")}">×</button>
+      </div>
+      <h2 id="challenge-title">${title}</h2>
+      ${hasImage ? `<a class="challenge-image" href="${captureSrc(id)}" target="_blank" rel="noopener" aria-label="${t("Ampliar imagem","Enlarge image")}">
+        <img data-capture="${id}" src="${captureSrc(id)}" alt="${title}">${icon("arrow-up-right")}</a>` : ""}
+      <div class="challenge-question">
+        <span>${t("Desafio","Challenge")}</span>
+        <p>${escapeHtml(question)}</p>
+        <details><summary><span>${t("Ver resposta","Show answer")}</span><span>${t("Ocultar resposta","Hide answer")}</span></summary>
+          <p>${escapeHtml(answer)}</p>
+        </details>
+      </div>
+      <div class="challenge-actions">
+        ${demo ? `<a class="button" href="${demo[0]}">${demo[1]} ${icon("arrow-right")}</a>` : ""}
+        <a class="${demo ? "text-link" : "button"}" href="#download">${t("Obter o SimLab","Get SimLab")} ${icon("download")}</a>
+      </div>
+    </div>`;
+    createIcons({ icons, root: dialog });
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+}
+
 let expanded = false;
 function drawResults() {
   const term = normalizeSearch(query);
@@ -853,7 +887,7 @@ function drawResults() {
     ? (expanded ? items : items.slice(0, 8))
         .map(
           (e) =>
-            `<article class="result ${e.cat}"><span class="result-icon">${icon(cats[e.cat][2])}</span><div><h3>${escapeHtml(e[lang])}</h3><p>${t(cats[e.cat][0], cats[e.cat][1])} <span>· ${escapeHtml(e.dim)}</span></p></div></article>`,
+            `<button type="button" class="result ${e.cat}" data-experiment="${escapeHtml(e.id)}" aria-haspopup="dialog"><span class="result-icon">${icon(cats[e.cat][2])}</span><span class="result-copy"><strong>${escapeHtml(e[lang])}</strong><small>${t(cats[e.cat][0], cats[e.cat][1])} · ${escapeHtml(e.dim)}</small></span>${icon("arrow-up-right")}</button>`,
         )
         .join("")
     : `<p class="empty">${t("Nenhuma experiência encontrada. Tenta outro termo ou outra área.", "No experiences found. Try another term or subject.")}</p>`;

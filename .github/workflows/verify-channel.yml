@@ -1,4 +1,4 @@
-name: Conferir SimLab domain
+name: Conferir SimLab final
 on:
   push:
     branches: [codex/simlab-channel-110]
@@ -12,21 +12,31 @@ jobs:
       - name: Conferir publicação por HTTPS
         run: |
           set -euo pipefail
-          curl --retry 2 -fsS https://danielpro.dev/app-catalogue.php -o catalogue.json
+          for n in {1..20}; do
+            curl --retry 2 -fsS https://danielpro.dev/app-catalogue.php -o catalogue.json
+            curl --retry 2 -fsS https://simlab.danielpro.dev/ -o home.html
+            if grep -Fq 'simlab-atlas-v2.js?v=110' home.html && jq -e '.[] | select(.app=="simlab" and .package.version=="1.1.0")' catalogue.json >/dev/null; then break; fi
+            sleep 12
+          done
           jq -c '.[] | select(.app=="simlab") | {app,paused,package}' catalogue.json
           curl --retry 2 -fsS https://simlab.danielpro.dev/ -o home.html
           grep -oE '/assets/simlab-[a-z0-9.-]+.js[^"]*' home.html | head -1
-          echo "Checking packages"
-          curl --retry-all-errors --retry-delay 12 --retry-max-time 200 --proto '=https' --proto-redir '=https' --retry 14 -fsSL 'https://simlab.danielpro.dev/packages/SimLab-1.1.0-setup.exe' -o 'SimLab-1.1.0-setup.exe'
+          grep -Fq '/assets/simlab-atlas-v2.js?v=110' home.html
+          curl -fsS 'https://simlab.danielpro.dev/assets/simlab-atlas-v2.js?v=110' -o public.js
+          jq -e '[.[] | select(.app=="simlab" and .paused==false and .package.version=="1.1.0" and .package.url=="https://simlab.danielpro.dev/packages/SimLab-1.1.0-setup.exe" and .package.sha256=="ac10d97ef71441518030d8b7f0220400fa9ca22ebe60aade0be707f9235072be" and (.package.notes|length)>25)]|length==1' catalogue.json
+          curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL 'https://simlab.danielpro.dev/packages/SimLab-1.1.0-setup.exe' -o 'SimLab-1.1.0-setup.exe'
           echo 'ac10d97ef71441518030d8b7f0220400fa9ca22ebe60aade0be707f9235072be  SimLab-1.1.0-setup.exe' | sha256sum -c -
           test "$(stat -c %s 'SimLab-1.1.0-setup.exe')" = "86587078"
-          echo 'Length verified'
+          grep -Fq 'https://simlab.danielpro.dev/packages/SimLab-1.1.0-setup.exe' public.js
+          grep -Fq 'ac10d97ef71441518030d8b7f0220400fa9ca22ebe60aade0be707f9235072be' public.js
           curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0-portable.exe' -o 'SimLab-1.1.0-portable.exe'
           echo '800cfc2fb89e901310c1440dbb76848e56b350251f0e316ad1410d55fe0daf9b  SimLab-1.1.0-portable.exe' | sha256sum -c -
           test "$(stat -c %s 'SimLab-1.1.0-portable.exe')" = "86383320"
-          echo 'Length verified'
+          grep -Fq 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0-portable.exe' public.js
+          grep -Fq '800cfc2fb89e901310c1440dbb76848e56b350251f0e316ad1410d55fe0daf9b' public.js
           curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0.AppImage' -o 'SimLab-1.1.0.AppImage'
           echo '28884e8320a622a3375edcdc4bd479a9fd5ae0bf0cc59abffd8f7114c9a80353  SimLab-1.1.0.AppImage' | sha256sum -c -
           test "$(stat -c %s 'SimLab-1.1.0.AppImage')" = "91568915"
-          echo 'Length verified'
+          grep -Fq 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0.AppImage' public.js
+          grep -Fq '28884e8320a622a3375edcdc4bd479a9fd5ae0bf0cc59abffd8f7114c9a80353' public.js
           echo "Verified all three SimLab downloads"

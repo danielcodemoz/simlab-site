@@ -1,0 +1,22 @@
+name: Conferir o canal Windows
+on:
+  push:
+    branches: ['codex/simlab-channel-110']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Catálogo, página e pacote público
+        run: |
+          set -eu
+          curl --retry 2 -fsS https://danielpro.dev/app-catalogue.php -o catalogue.json
+          jq -c '.[] | select(.app=="simlab") | {app,paused,package}' catalogue.json
+          curl --retry 2 -fsS https://simlab.danielpro.dev/ -o home.html
+          grep -oE '/assets/simlab-[a-z0-9.-]+.js[^"]*' home.html | head -1
+          curl --retry 2 -fsS https://simlab.danielpro.dev/downloads/SimLab-1.0.3-setup.exe -o previous.exe
+          echo "126f271325e20a47718e934094178c14ea2aea1211ba40a177ea46e0da23a7cb  previous.exe" | sha256sum -c -
+          7z l previous.exe | grep -E 'app-.*7z|app.asar' | head

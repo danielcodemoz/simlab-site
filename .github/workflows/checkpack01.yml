@@ -1,0 +1,42 @@
+name: Conferir websites checkpack01
+on:
+  push:
+    branches: [codex/probe-public-checkpack01]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir publicação por HTTPS
+        run: |
+          set -u
+          status=0
+          echo 'monolog'
+          curl -sSL -w "%{http_code}\n" 'https://monolog.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://monolog.danielpro.dev/packages/Monolog-1.0.1-setup.exe' -o pkg
+          echo '3f0e306ecebcf53942b27eb220f813d77391a0dd0e538946301893f1499a7440  pkg' | sha256sum -c - || status=1
+          echo 'folderx'
+          curl -sSL -w "%{http_code}\n" 'https://folderx.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://folderx.danielpro.dev/packages/FOLDER-X-Setup-1.0.2.exe' -o pkg
+          echo 'caf17a47d723d72fd09c0689d74a1aa28418e6d2848d473683090ece45d77be0  pkg' | sha256sum -c - || status=1
+          echo 'tako'
+          curl -sSL -w "%{http_code}\n" 'https://tako.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://tako.danielpro.dev/packages/Tako-1.3.1-x64-Setup.exe' -o pkg
+          echo '68befb9f0d7d0742becff9f470532b3f8f90cf6e7915237bbcac603bd93edd15  pkg' | sha256sum -c - || status=1
+          echo 'dex'
+          curl -sSL -w "%{http_code}\n" 'https://dex.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://github.com/danielcodemoz/dex/releases/download/v1.0.1/Dex-Setup.exe' -o pkg
+          echo '83899cb0598b743ea62b54d2668c7de324fb357fa2c5203afd43dab654ec9f76  pkg' | sha256sum -c - || status=1
+          echo 'versa'
+          curl -sSL -w "%{http_code}\n" 'https://versa.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://github.com/danielcodemoz/versa/releases/download/v0.1.10/Versa-Setup-0.1.10.exe' -o pkg
+          echo 'ebb0f566fc20a829aa6870334a4984d6b16d6b2dcdc4a1123353b1c4a66e0be9  pkg' | sha256sum -c - || status=1
+          curl -fsS https://versa.danielpro.dev/windows.html | grep -Eo 'windows-[-_.a-zA-Z0-9]+.js[^"]*' | head -1
+          exit $status

@@ -44,7 +44,7 @@ jobs:
           const from='../archive/app.asar'
           const assets=asar.listPackage(from).map(n=>n.split('\\').join('/').replace(/^\//,'')).filter(n=>/^out\/renderer\/assets\/[a-zA-Z0-9_-]+\.(jpg|woff2|css)$/.test(n))
           if(assets.filter(n=>n.endsWith('.jpg')).length!==178)throw Error('thumbnails')
-          for(const n of assets)fs.writeFileSync(n,asar.extractFile(from,n))
+          for(const n of assets)fs.writeFileSync(n,asar.extractFile(from,require("node:path").normalize(n)))
           if (!fs.existsSync('out/renderer/assets/index-BHCh6Ci2.css'))throw Error('css')
           es.buildSync({entryPoints:['renderer.mjs'],outfile:'out/renderer/index.js',bundle:true,format:'esm',minify:true,target:'chrome136',define:{'process.env.NODE_ENV':'"production"'},legalComments:'eof'})
           const licenses=['react','react-dom','three','zustand','lucide-react','scheduler'].map(n=>n+'\n'+fs.readFileSync('node_modules/'+n+'/LICENSE','utf8'))
@@ -58,7 +58,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then
             npx --no-install electron-builder --win --x64 --publish never
           else
-            npx --no-install electron-builder --linux AppImage --x64 --publish never
+            npx --no-install electron-builder -c.linux.icon=resources/icon.png --linux AppImage --x64 --publish never
           fi
           sha256sum dist/SimLab-1.1.0*
           wc -c dist/SimLab-1.1.0*
@@ -88,5 +88,5 @@ jobs:
           set -euo pipefail
           cd app
           node node_modules/electron/install.js
-          SIMLAB_AUTOMATION=smoke node node_modules/electron/cli.js . | tee ../smoke.log
+          SIMLAB_AUTOMATION=smoke node node_modules/electron/cli.js . --use-angle=swiftshader | tee ../smoke.log
           test "$(grep -c '^ok ' ../smoke.log)" = 89

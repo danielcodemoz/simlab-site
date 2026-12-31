@@ -1,0 +1,64 @@
+name: Confirmar catálogo e instaladores publicados
+on:
+  push:
+    branches: [codex/public-packages-updates111]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir publicação por HTTPS
+        run: |
+          set -euo pipefail
+          for n in {1..26}; do
+            curl --retry 2 -fsS https://danielpro.dev/app-catalogue.php -o catalogue.json
+            if jq -e '[.[]|select(.app=="simlab" and .package.version=="1.1.1")]|length==1' catalogue.json >/dev/null; then break; fi
+            sleep 10
+          done
+          jq -c '.[]|{app,paused,version:.package.version}' catalogue.json
+          failed=0
+          if jq -e '[.[]|select(.app=="monolog" and .paused==false and .platform=="windows" and .package.version=="1.0.1" and .package.url=="https://monolog.danielpro.dev/packages/Monolog-1.0.1-setup.exe" and .package.sha256=="3f0e306ecebcf53942b27eb220f813d77391a0dd0e538946301893f1499a7440" and .package.bytes==90204990 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK monolog 1.0.1 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED monolog'
+            failed=1
+          fi
+          if jq -e '[.[]|select(.app=="folderx" and .paused==false and .platform=="windows" and .package.version=="1.0.2" and .package.url=="https://folderx.danielpro.dev/packages/FOLDER-X-Setup-1.0.2.exe" and .package.sha256=="caf17a47d723d72fd09c0689d74a1aa28418e6d2848d473683090ece45d77be0" and .package.bytes==78466452 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK folderx 1.0.2 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED folderx'
+            failed=1
+          fi
+          if jq -e '[.[]|select(.app=="tako" and .paused==false and .platform=="windows" and .package.version=="1.3.1" and .package.url=="https://tako.danielpro.dev/packages/Tako-1.3.1-x64-Setup.exe" and .package.sha256=="68befb9f0d7d0742becff9f470532b3f8f90cf6e7915237bbcac603bd93edd15" and .package.bytes==92804044 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK tako 1.3.1 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED tako'
+            failed=1
+          fi
+          if jq -e '[.[]|select(.app=="dex" and .paused==false and .platform=="windows" and .package.version=="1.0.1" and .package.url=="https://github.com/danielcodemoz/dex/releases/download/v1.0.1/Dex-Setup.exe" and .package.sha256=="83899cb0598b743ea62b54d2668c7de324fb357fa2c5203afd43dab654ec9f76" and .package.bytes==4501967 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK dex 1.0.1 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED dex'
+            failed=1
+          fi
+          if jq -e '[.[]|select(.app=="versa" and .paused==false and .platform=="windows" and .package.version=="0.1.10" and .package.url=="https://github.com/danielcodemoz/versa/releases/download/v0.1.10/Versa-Setup-0.1.10.exe" and .package.sha256=="ebb0f566fc20a829aa6870334a4984d6b16d6b2dcdc4a1123353b1c4a66e0be9" and .package.bytes==8005168 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK versa 0.1.10 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED versa'
+            failed=1
+          fi
+          if jq -e '[.[]|select(.app=="youtubedownloader" and .paused==false and .platform=="windows" and .package.version=="1.3.1" and .package.url=="https://youtubedownloader.danielpro.dev/packages/ytDownloader_1.3.1_x64-setup.exe" and .package.sha256=="8f7bc5c8a737e44924452ff681da53cfdc1746616561aa5d395ddf8498048415" and .package.bytes==87827985 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK youtubedownloader 1.3.1 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED youtubedownloader'
+            failed=1
+          fi
+          if jq -e '[.[]|select(.app=="simlab" and .paused==false and .platform=="windows" and .package.version=="1.1.1" and .package.url=="https://simlab.danielpro.dev/packages/SimLab-1.1.1-setup.exe" and .package.sha256=="26c75d207bd2bcd65d125c68df9efac0570ecf6eb4748dc8fdf2396768724f09" and .package.bytes==86588070 and (.package.notes|length)>25)]|length==1' catalogue.json > /dev/null; then
+            echo 'OK simlab 1.1.1 hash, version, bytes, notes and URL'
+          else
+            echo 'FAILED simlab'
+            failed=1
+          fi
+          exit $failed

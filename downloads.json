@@ -1,46 +1,46 @@
 {
-  "version": "1.0.3",
+  "version": "1.1.0",
   "status": "available",
   "setup": {
-    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.3-setup.exe",
-    "filename": "SimLab-1.0.3-setup.exe",
-    "bytes": 86653878,
-    "sha256": "126f271325e20a47718e934094178c14ea2aea1211ba40a177ea46e0da23a7cb",
+    "filename": "SimLab-1.1.0-setup.exe",
+    "sha256": "ac10d97ef71441518030d8b7f0220400fa9ca22ebe60aade0be707f9235072be",
+    "bytes": 86587078,
+    "version": "1.1.0",
     "status": "available",
+    "url": "https://simlab.danielpro.dev/packages/SimLab-1.1.0-setup.exe",
     "verification": {
       "source": "https-download",
-      "date": "2026-12-12",
+      "date": "2026-12-31",
       "http_status": 200,
       "size_and_sha256_match": true
-    },
-    "version": "1.0.3"
+    }
   },
   "portable": {
-    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.3-portable.exe",
-    "filename": "SimLab-1.0.3-portable.exe",
-    "bytes": 86484971,
-    "sha256": "a03a021dda338b4b06bf50fa8ff194839e2598a4d18590d45a637ce618d44662",
+    "filename": "SimLab-1.1.0-portable.exe",
+    "sha256": "800cfc2fb89e901310c1440dbb76848e56b350251f0e316ad1410d55fe0daf9b",
+    "bytes": 86383320,
+    "version": "1.1.0",
     "status": "available",
+    "url": "https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0-portable.exe",
     "verification": {
       "source": "https-download",
-      "date": "2026-12-12",
+      "date": "2026-12-31",
       "http_status": 200,
       "size_and_sha256_match": true
-    },
-    "version": "1.0.3"
+    }
   },
   "appimage": {
+    "filename": "SimLab-1.1.0.AppImage",
+    "sha256": "28884e8320a622a3375edcdc4bd479a9fd5ae0bf0cc59abffd8f7114c9a80353",
+    "bytes": 91568915,
+    "version": "1.1.0",
     "status": "available",
-    "url": "https://simlab.danielpro.dev/downloads/SimLab-1.0.3.AppImage",
-    "filename": "SimLab-1.0.3.AppImage",
-    "bytes": 91720437,
-    "sha256": "d192ce33762607b725ae73cc8c4f1343804b26a35b07a9911615045e8cc066b5",
+    "url": "https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0.AppImage",
     "verification": {
       "source": "https-download",
-      "date": "2026-12-12",
+      "date": "2026-12-31",
       "http_status": 200,
       "size_and_sha256_match": true
-    },
-    "version": "1.0.3"
+    }
   }
 }

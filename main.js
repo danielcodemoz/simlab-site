@@ -634,8 +634,8 @@ ${renderInstallerSafety()}
        "How do the Windows versions differ?",
      ),
      t(
-       "O instalador instala a aplicação no Windows. A versão portátil abre directamente, sem instalação. Ambas correspondem à versão 1.0.3.",
-       "The installer installs the application on Windows. The portable version runs directly without installation. Both are version 1.0.3.",
+       "O instalador instala a aplicação no Windows. A versão portátil abre directamente, sem instalação. Ambas correspondem à versão 1.1.0, com novos controlos de câmara, melhorias nas sete cenas 3D e gráficos 2D revistos.",
+       "The installer installs the application on Windows. The portable version runs directly without installation. Both are version 1.1.0, with new camera controls, improvements to all seven 3D scenes and updated 2D graphics.",
      ),
    ],
    [

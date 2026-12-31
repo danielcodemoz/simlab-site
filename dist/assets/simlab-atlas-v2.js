@@ -301,7 +301,7 @@ function mountPendulum() {
   const range = el("#rope"), run = el("#run"), swing = el("#swing");
   const angle = Math.PI / 4;
   const fmt = new Intl.NumberFormat(lang === "pt" ? "pt-PT" : "en", {minimumFractionDigits:2, maximumFractionDigits:2});
-  let length, period, frame, previous, phase = 0, playing = false, visible = true;
+  let length, period, frame, previous, phase = 0, playing = false, visible = false;
   // Finite-amplitude period for a 45° release, using the elliptic integral series.
   const m = Math.sin(angle / 2) ** 2;
   const factor = 2 * Math.PI * (1 + m/4 + 9*m*m/64 + 25*m**3/256 + 1225*m**4/16384);
@@ -337,7 +337,8 @@ function mountPendulum() {
   }
   function sync() {
     cancelAnimationFrame(frame);
-    if(playing && visible && !document.hidden){
+    syncReel();
+    if(playing && clip < 0 && visibleNow()){
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -348,17 +349,91 @@ function mountPendulum() {
     run.setAttribute("aria-label", playing ? t("Pausar pêndulo","Pause pendulum") : t("Iniciar pêndulo","Start pendulum"));
     sync();
   }
-  run.onclick = () => setPlaying(!playing);
-  range.oninput = update;
-  el("#reset").onclick = () => {phase=0; range.value="1"; update(); setPlaying(false)};
+  // Count only visible pendulum time. Direct manipulation pins the experiment.
+  const lab = el("#pendulo"), switcher = el("#reel-mode"), title = lab.querySelector("h2");
+  const pendulumTitle = title.textContent, controls = lab.querySelector(".controls");
+  const reel = el("#reel"), film = reel.querySelector("video");
+  const clips = [["dna-3d", t("ADN em 3D", "3D DNA")], ["studio", t("Estúdio", "Studio")]];
+  let timer, started = 0, remaining = 3000, clip = -1, disposed = false;
+  let auto = !motionPreference.matches && location.hash !== "#pendulo";
+  const visibleNow = () => !disposed && visible && !document.hidden;
+  function cancelTimer() {
+    if (!timer) return;
+    remaining = Math.max(0, remaining - (performance.now() - started));
+    clearTimeout(timer);
+    timer = null;
+  }
+  function show(next) {
+    cancelTimer();
+    film.pause();
+    clip = next;
+    const watching = clip >= 0;
+    lab.classList.toggle("watching", watching);
+    controls.inert = watching;
+    swing.ownerSVGElement.setAttribute("aria-hidden", String(watching));
+    reel.hidden = !watching;
+    title.textContent = watching ? clips[clip][1] : pendulumTitle;
+    if (watching) {
+      const id = clips[clip][0];
+      film.poster = captureSrc(id);
+      film.src = "/assets/video/" + id + "-" + lang + "-" + theme + ".mp4";
+      film.muted = true;
+      film.setAttribute("aria-label", title.textContent);
+    } else remaining = 3000;
+    switcher.textContent = auto ? t("Só pêndulo","Pendulum only") : t("Ver sequência","Play sequence");
+    switcher.setAttribute("aria-pressed", String(!auto));
+    sync();
+  }
+  function manual() {
+    if (!auto) return;
+    auto = false;
+    show(-1);
+  }
+  function syncReel() {
+    cancelTimer();
+    if (!visibleNow() || !auto) { film.pause(); return; }
+    if (clip < 0) {
+      started = performance.now();
+      timer = setTimeout(() => show(0), remaining);
+    } else {
+      const source = film.src;
+      film.play().catch(err => {
+        if (err.name !== "AbortError" && visibleNow() && film.src === source && clip >= 0) manual();
+      });
+    }
+  }
+  film.onended = () => show(clip + 1 < clips.length ? clip + 1 : -1);
+  film.onerror = () => { if (!disposed && clip >= 0) manual(); };
+  switcher.onclick = () => {
+    if (auto) { manual(); return; }
+    auto = true;
+    setPlaying(true);
+    show(-1);
+  };
+  const onAnchor = event => { if (event.target.closest('a[href="#pendulo"]')) manual(); };
+  document.addEventListener("click", onAnchor);
+  controls.addEventListener("focusin", manual);
+  controls.addEventListener("pointerdown", manual);
+  run.onclick = () => { manual(); setPlaying(!playing); };
+  range.oninput = () => { manual(); update(); };
+  el("#reset").onclick = () => {manual(); phase=0; range.value="1"; update(); setPlaying(false)};
   update();
-  const followMotion = () => setPlaying(!motionPreference.matches);
+  const followMotion = () => {
+    auto = !motionPreference.matches && location.hash !== "#pendulo";
+    show(-1);
+    setPlaying(!motionPreference.matches);
+  };
   followMotion();
   motionPreference.addEventListener("change", followMotion);
   const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
-  observer.observe(swing.ownerSVGElement);
+  observer.observe(lab);
   document.addEventListener("visibilitychange",sync);
   disposePendulum = () => {
+    disposed = true;
+    cancelTimer();
+    document.removeEventListener("click", onAnchor);
+    film.onended = film.onerror = null;
+    film.pause();
     motionPreference.removeEventListener("change", followMotion);
     cancelAnimationFrame(frame);
     observer.disconnect();
@@ -411,7 +486,9 @@ function render() {
     <div class="hero-note">${icon("wifi-off")} ${t("Windows e Linux · Português e inglês","Windows and Linux · Portuguese and English")}</div>
   </div>
   <div class="hero-lab" id="pendulo">
-    <div class="lab-heading"><h2>${t("Pêndulo simples","Simple pendulum")}</h2><span>${t("Demonstração","Live demo")}</span></div>
+    <div class="lab-heading"><h2>${t("Pêndulo simples","Simple pendulum")}</h2><button id="reel-mode" type="button"></button></div>
+    <div class="lab-stage">
+    <div id="reel" hidden><video muted playsinline preload="none"></video></div>
     <svg class="orb" viewBox="0 0 630 405" aria-label="${t("Pêndulo simples em movimento", "Simple pendulum in motion")}" role="img">
 <defs><pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".95" fill="#9bccff" opacity=".36"/></pattern>
 <radialGradient id="gold" cx=".34" cy=".22" r=".79"><stop stop-color="#fffde3"/><stop offset=".15" stop-color="#ffe995"/><stop offset=".46" stop-color="#ffca3c"/><stop offset=".8" stop-color="#df7622"/><stop offset=".94" stop-color="#9a4420"/><stop offset="1" stop-color="#ffb95c"/></radialGradient><radialGradient id="glow"><stop stop-color="#ffb933" stop-opacity=".48"/><stop offset="1" stop-color="#ff9c0a" stop-opacity="0"/></radialGradient>
@@ -419,6 +496,7 @@ function render() {
 <rect width="630" height="405" fill="url(#points)"/>
 <g id="ticks"></g><path d="M315 46V379" stroke="#a1c9ff" stroke-opacity=".68" stroke-dasharray="5 6"/><g id="swing"></g>
 <rect x="254" y="28" width="122" height="5" rx="2" fill="#9fc5f0"/><path d="M298 33H332L323 52H307Z" fill="#89aacd"/><circle cx="315" cy="46" r="8" fill="#0e2036" stroke="#e4f1ff" stroke-width="2"/><circle cx="315" cy="46" r="2" fill="#fff"/></svg>
+    </div>
     <div class="controls">
       <button id="run" type="button"></button>
       <label>${t("Comprimento do fio","String length")} <b id="len"></b><input id="rope" aria-label="${t('Comprimento do fio','String length')}" type="range" min=".40" max="1.20" step=".05" value="1"></label>

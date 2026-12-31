@@ -22,7 +22,7 @@ The owner reports that `novo-site` serves the committed `dist/` directory withou
 
 ## Public downloads
 
-Windows setup and portable packages use version 1.1.0. The Linux AppImage uses version 1.1.0. Each download card uses the version, size and SHA-256 from the corresponding entry in `downloads.json`. Check the full HTTPS downloads before updating the site. App Center 0.4 requires the Windows setup on the same domain. Preserve dist/packages/ when rebuilding the static site. The portable and Linux downloads are hosted on GitHub Releases. No credentials are stored in this repository.
+Windows setup and portable packages use version 1.1.1. The Linux AppImage uses version 1.1.1. Each download card uses the version, size and SHA-256 from the corresponding entry in `downloads.json`. Check the full HTTPS downloads before updating the site. App Center 0.4 requires the Windows setup on the same domain. Preserve dist/packages/ when rebuilding the static site. The portable and Linux downloads are hosted on GitHub Releases. No credentials are stored in this repository.
 
 ## Real screenshots
 

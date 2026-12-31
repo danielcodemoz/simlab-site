@@ -1,0 +1,114 @@
+name: SimLab 1.1.1 distribution
+on:
+  push:
+    branches: [codex/package-simlab-111b]
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Verify application and original public assets
+        run: |
+          set -euo pipefail
+          cat packaging/lab111.tgz.* > app.tgz
+          echo 'ba1f77ada6599ce7faff8557e27f50f7daac7bca256f354a2101df4f7ce02d64  app.tgz' | sha256sum -c -
+          mkdir app
+          tar -xzf app.tgz -C app
+          curl --retry 3 -fsS https://simlab.danielpro.dev/downloads/SimLab-1.0.3-setup.exe -o previous.exe
+          echo '126f271325e20a47718e934094178c14ea2aea1211ba40a177ea46e0da23a7cb  previous.exe' | sha256sum -c -
+          7z e -y previous.exe '$PLUGINSDIR/app-64.7z' -oarchive
+          7z e -y archive/app-64.7z resources/app.asar -oarchive
+          test -s archive/app.asar
+      - name: Assemble distribution
+        run: |
+          set -eu
+          cd app
+          npm install --no-fund --no-audit --ignore-scripts --loglevel=error
+          node - <<'NODE'
+          const fs=require('fs'),asar=require('@electron/asar'),es=require('esbuild')
+          const from='../archive/app.asar'
+          const assets=asar.listPackage(from).map(n=>n.split('\\').join('/').replace(/^\//,'')).filter(n=>/^out\/renderer\/assets\/[a-zA-Z0-9_-]+\.(jpg|woff2|css)$/.test(n))
+          if(assets.filter(n=>n.endsWith('.jpg')).length!==178)throw Error('thumbnails')
+          for(const n of assets)fs.writeFileSync(n,asar.extractFile(from,require("node:path").normalize(n)))
+          if (!fs.existsSync('out/renderer/assets/index-BHCh6Ci2.css'))throw Error('css')
+          es.buildSync({entryPoints:['renderer.mjs'],outfile:'out/renderer/index.js',bundle:true,format:'esm',minify:true,target:'chrome136',define:{'process.env.NODE_ENV':'"production"'},legalComments:'eof'})
+          const licenses=['react','react-dom','three','zustand','lucide-react','scheduler'].map(n=>n+'\n'+fs.readFileSync('node_modules/'+n+'/LICENSE','utf8'))
+          fs.writeFileSync('out/licences.txt',licenses.join('\n\n'))
+          NODE
+      - name: Package for target system
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          cd app
+          if [ "$RUNNER_OS" = Windows ]; then
+            npx --no-install electron-builder --win --x64 --publish never
+          else
+            npx --no-install electron-builder -c.linux.icon=resources/icon.png --linux AppImage --x64 --publish never
+          fi
+          sha256sum dist/SimLab-1.1.1*
+          wc -c dist/SimLab-1.1.1*
+      - name: Check installed Windows application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-Item app/dist/SimLab-1.1.1-setup.exe
+          $dest = Join-Path $env:RUNNER_TEMP 'SimLabReview'
+          $p = Start-Process -FilePath $setup.FullName -ArgumentList '/S',"/D=$dest" -WindowStyle Hidden -PassThru -Wait
+          if ($p.ExitCode -ne 0) {throw "Setup result $($p.ExitCode)"}
+          $exe = Get-Item "$dest/simlab.exe"
+          if ($exe.VersionInfo.ProductVersion -notmatch '^1\.1\.1(\.0)?$') {throw $exe.VersionInfo.ProductVersion}
+          if ((Get-FileHash "$dest/resources/app.asar").Hash -ne (Get-FileHash "app/dist/win-unpacked/resources/app.asar").Hash) {throw "Payload mismatch"}
+          Write-Output "Installed $($exe.VersionInfo.ProductVersion) and verified payload"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimLab-${{ runner.os }}-1.1.1
+          path: |
+            app/dist/SimLab-1.1.1*.exe
+            app/dist/SimLab-1.1.1.AppImage
+          if-no-files-found: error
+      - name: Open all 89 simulations in Electron
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          cd app
+          node node_modules/electron/install.js
+          # Instrument only the smoke driver in the disposable tree after packaging.
+          node - <<'NODE'
+          const fs = require('fs'), path = 'out/main/index.js', original = fs.readFileSync(path,'utf8')
+          const test = `(async () => {
+            if (document.querySelector('.view-tools')) return '3d'
+            const click = () => document.querySelector('.compare-tools button').click()
+            const frame = () => new Promise(resolve => setTimeout(resolve,110))
+            click(); await frame(); click(); await frame()
+            const dialog = document.querySelector('dialog.compare-modal[open]')
+            if(!dialog || dialog.querySelectorAll('img').length !== 2 || [...dialog.querySelectorAll('img')].some(i => !i.naturalWidth)) throw Error('Comparison images')
+            if(dialog.querySelectorAll('figure b').length < 2) throw Error('Measurements')
+            dialog.querySelector('button').click()
+            await frame()
+            if (dialog.open) throw Error('Close comparison')
+            return '2d'
+          })()`
+          const anchor = 'await h(1700),n)'
+          if(!original.includes(anchor))throw Error('Driver mismatch')
+          fs.writeFileSync(path,original.replace(anchor, 'await h(650),process.stdout.write("compared "+await l(s,'+JSON.stringify(test)+')+"\\n"),n)'))
+          NODE
+          SIMLAB_AUTOMATION=smoke node node_modules/electron/cli.js . --use-angle=swiftshader | tee ../smoke.log
+          test "$(grep -c '^ok ' ../smoke.log)" = 89
+
+          test "$(grep -c '^compared 2d' ../smoke.log)" = 82

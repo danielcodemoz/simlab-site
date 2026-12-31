@@ -1,22 +1,36 @@
-name: Conferir o canal Windows
+name: Verify SimLab installers
 on:
   push:
-    branches: ['codex/simlab-channel-110']
-  workflow_dispatch:
+    branches: [codex/simlab-channel-110]
 permissions:
+  actions: read
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - name: Catálogo, página e pacote público
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52968593041
+          name: SimLab-Windows-1.1.0
+          path: dist
+      - name: Confirm packages, local version and installer resources
         run: |
           set -eu
-          curl --retry 2 -fsS https://danielpro.dev/app-catalogue.php -o catalogue.json
-          jq -c '.[] | select(.app=="simlab") | {app,paused,package}' catalogue.json
-          curl --retry 2 -fsS https://simlab.danielpro.dev/ -o home.html
-          grep -oE '/assets/simlab-[a-z0-9.-]+.js[^"]*' home.html | head -1
-          curl --retry 2 -fsS https://simlab.danielpro.dev/downloads/SimLab-1.0.3-setup.exe -o previous.exe
-          echo "126f271325e20a47718e934094178c14ea2aea1211ba40a177ea46e0da23a7cb  previous.exe" | sha256sum -c -
-          7z l previous.exe | grep -E 'app-.*7z|app.asar' | head
+          sha256sum dist/SimLab-1.1.0*.exe
+          wc -c dist/SimLab-1.1.0*.exe
+          for target in setup portable; do
+            7z e -y dist/SimLab-1.1.0-$target.exe '$PLUGINSDIR/app-64.7z' -o$target
+            7z e -y $target/app-64.7z resources/app.asar -o$target
+            test -s $target/app.asar
+          done
+          cmp setup/app.asar portable/app.asar
+          node - <<'NODE'
+          const x=require('node:fs').readFileSync('setup/app.asar'),t=JSON.parse(x.subarray(16,16+x.readUInt32LE(12)))
+          function read(e){const p=8+x.readUInt32LE(4)+Number(e.offset);return x.subarray(p,p+e.size).toString()}
+          const v=JSON.parse(read(t.files['package.json'])).version,r=t.files.out.files.renderer.files
+          if(v!=='1.1.0'||!read(r['index.js']).includes('3D camera')||!read(r.assets.files['lab.css']).includes('view-tools'))throw Error('Version or camera mismatch')
+          console.log('Verified both Windows packages and camera toolbar '+v)
+          NODE

@@ -1,36 +1,32 @@
-name: Verify SimLab installers
+name: Conferir SimLab domain
 on:
   push:
     branches: [codex/simlab-channel-110]
 permissions:
-  actions: read
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52968593041
-          name: SimLab-Windows-1.1.0
-          path: dist
-      - name: Confirm packages, local version and installer resources
+      - name: Conferir publicação por HTTPS
         run: |
-          set -eu
-          sha256sum dist/SimLab-1.1.0*.exe
-          wc -c dist/SimLab-1.1.0*.exe
-          for target in setup portable; do
-            7z e -y dist/SimLab-1.1.0-$target.exe '$PLUGINSDIR/app-64.7z' -o$target
-            7z e -y $target/app-64.7z resources/app.asar -o$target
-            test -s $target/app.asar
-          done
-          cmp setup/app.asar portable/app.asar
-          node - <<'NODE'
-          const x=require('node:fs').readFileSync('setup/app.asar'),t=JSON.parse(x.subarray(16,16+x.readUInt32LE(12)))
-          function read(e){const p=8+x.readUInt32LE(4)+Number(e.offset);return x.subarray(p,p+e.size).toString()}
-          const v=JSON.parse(read(t.files['package.json'])).version,r=t.files.out.files.renderer.files
-          if(v!=='1.1.0'||!read(r['index.js']).includes('3D camera')||!read(r.assets.files['lab.css']).includes('view-tools'))throw Error('Version or camera mismatch')
-          console.log('Verified both Windows packages and camera toolbar '+v)
-          NODE
+          set -euo pipefail
+          curl --retry 2 -fsS https://danielpro.dev/app-catalogue.php -o catalogue.json
+          jq -c '.[] | select(.app=="simlab") | {app,paused,package}' catalogue.json
+          curl --retry 2 -fsS https://simlab.danielpro.dev/ -o home.html
+          grep -oE '/assets/simlab-[a-z0-9.-]+.js[^"]*' home.html | head -1
+          echo "Checking packages"
+          curl --retry-all-errors --retry-delay 12 --retry-max-time 200 --proto '=https' --proto-redir '=https' --retry 14 -fsSL 'https://simlab.danielpro.dev/packages/SimLab-1.1.0-setup.exe' -o 'SimLab-1.1.0-setup.exe'
+          echo 'ac10d97ef71441518030d8b7f0220400fa9ca22ebe60aade0be707f9235072be  SimLab-1.1.0-setup.exe' | sha256sum -c -
+          test "$(stat -c %s 'SimLab-1.1.0-setup.exe')" = "86587078"
+          echo 'Length verified'
+          curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0-portable.exe' -o 'SimLab-1.1.0-portable.exe'
+          echo '800cfc2fb89e901310c1440dbb76848e56b350251f0e316ad1410d55fe0daf9b  SimLab-1.1.0-portable.exe' | sha256sum -c -
+          test "$(stat -c %s 'SimLab-1.1.0-portable.exe')" = "86383320"
+          echo 'Length verified'
+          curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.0/SimLab-1.1.0.AppImage' -o 'SimLab-1.1.0.AppImage'
+          echo '28884e8320a622a3375edcdc4bd479a9fd5ae0bf0cc59abffd8f7114c9a80353  SimLab-1.1.0.AppImage' | sha256sum -c -
+          test "$(stat -c %s 'SimLab-1.1.0.AppImage')" = "91568915"
+          echo 'Length verified'
+          echo "Verified all three SimLab downloads"

@@ -1,0 +1,44 @@
+name: Publicar SimLab 1.1.0
+on:
+  push:
+    branches: [codex/distribute-simlab-110]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'danielcodemoz/simlab-site' && github.actor == 'danielcodemoz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 069376509f9bb73e3463a479a360c3ff1ab199a9
+      - name: Verify the tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52968593041 --jq .head_sha)" = "bc914e452bbc54a861bdc0484c8f17822b312916"
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52968593041 --jq .conclusion)" = success
+          gh run download 52968593041 -n SimLab-Windows-1.1.0 -D products
+          gh run download 52968593041 -n SimLab-Linux-1.1.0 -D products
+          cd products
+          echo '800cfc2fb89e901310c1440dbb76848e56b350251f0e316ad1410d55fe0daf9b  SimLab-1.1.0-portable.exe' | sha256sum -c -
+          echo 'ac10d97ef71441518030d8b7f0220400fa9ca22ebe60aade0be707f9235072be  SimLab-1.1.0-setup.exe' | sha256sum -c -
+          echo '28884e8320a622a3375edcdc4bd479a9fd5ae0bf0cc59abffd8f7114c9a80353  SimLab-1.1.0.AppImage' | sha256sum -c -
+      - name: Stage the setup on the same origin required by App Center 0.4
+        run: |
+          set -euo pipefail
+          mkdir -p dist/packages
+          cp products/SimLab-1.1.0-setup.exe dist/packages/
+          git add -f dist/packages/SimLab-1.1.0-setup.exe
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Disponibilizar o instalador validado no domínio SimLab"
+          git push origin HEAD:refs/heads/codex/simlab-110-installer
+      - name: Publish the three verified downloads without replacing existing files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v1.1.0 products/SimLab-1.1.0-setup.exe products/SimLab-1.1.0-portable.exe products/SimLab-1.1.0.AppImage --target bc914e452bbc54a861bdc0484c8f17822b312916 --title 'SimLab 1.1.0' --notes 'Novas vistas e zoom nas sete cenas 3D, melhorias gráficas em 2D, controlos com ícones e instalador Windows personalizado. Pacotes sem assinatura digital. Confirme o SHA-256 antes de instalar.'
+          gh release view v1.1.0 --json assets,url --jq '.url, (.assets[] | [.name,.size,.digest] | @tsv)'

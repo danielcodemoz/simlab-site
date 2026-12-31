@@ -1,0 +1,27 @@
+name: Conferir websites checkpack02
+on:
+  push:
+    branches: [codex/probe-public-checkpack02]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir publicação por HTTPS
+        run: |
+          set -u
+          status=0
+          echo 'monolog'
+          curl -sSL -w "%{http_code}\n" 'https://monolog.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://monolog.danielpro.dev/packages/Monolog-1.0.1-setup.exe' -o pkg
+          echo '3f0e306ecebcf53942b27eb220f813d77391a0dd0e538946301893f1499a7440  pkg' | sha256sum -c - || status=1
+          echo 'youtubedownloader'
+          curl -sSL -w "%{http_code}\n" 'https://youtubedownloader.danielpro.dev/' -o home
+          grep -Eo '[a-zA-Z0-9%/._-]{1,100}\.exe|windows-[[:alnum:][:punct:]]+\.js|main-[a-zA-Z0-9-]+.js[^"]*' home | head -6 || true
+          curl -sSL -w "%{http_code} %{size_download}\n" 'https://youtubedownloader.danielpro.dev/packages/ytDownloader_1.3.1_x64-setup.exe' -o pkg
+          echo '8f7bc5c8a737e44924452ff681da53cfdc1746616561aa5d395ddf8498048415  pkg' | sha256sum -c - || status=1
+          curl -fsS https://versa.danielpro.dev/windows.html | grep -Eo 'windows-[-_.a-zA-Z0-9]+.js[^"]*' | head -1
+          exit $status

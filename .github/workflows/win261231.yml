@@ -1,0 +1,40 @@
+name: Conferir downloads win261231
+on:
+  push:
+    branches: [codex/check-public-win261231]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir publicação por HTTPS
+        run: |
+          set -euo pipefail
+          check() {
+            url="$1"; file="$2"; hash="$3"; length="$4"
+            curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$url" -o "$file"
+            test "$(wc -c < "$file")" = "$length"
+            echo "$hash  $file" | sha256sum -c -
+          }
+          page() {
+            for i in {1..14}; do
+              if curl --retry 1 -fsSL "$1" -o live && grep -Fq "$2" live; then echo "OK $1 $2"; return 0; fi
+              sleep 12
+            done
+            echo "Out of date $1 $2"; return 1
+          }
+          page 'https://monolog.danielpro.dev/' 'Monolog-1.0.1-setup.exe'
+          check 'https://monolog.danielpro.dev/packages/Monolog-1.0.1-setup.exe' 'Monolog-1.0.1-setup.exe' '3f0e306ecebcf53942b27eb220f813d77391a0dd0e538946301893f1499a7440' '90204990'
+          page 'https://folderx.danielpro.dev/' 'FOLDER-X-Setup-1.0.2.exe'
+          check 'https://folderx.danielpro.dev/packages/FOLDER-X-Setup-1.0.2.exe' 'FOLDER-X-Setup-1.0.2.exe' 'caf17a47d723d72fd09c0689d74a1aa28418e6d2848d473683090ece45d77be0' '78466452'
+          page 'https://tako.danielpro.dev/' 'Tako-1.3.1-x64-Setup.exe'
+          check 'https://tako.danielpro.dev/packages/Tako-1.3.1-x64-Setup.exe' 'Tako-1.3.1-x64-Setup.exe' '68befb9f0d7d0742becff9f470532b3f8f90cf6e7915237bbcac603bd93edd15' '92804044'
+          page 'https://dex.danielpro.dev/' 'https://github.com/danielcodemoz/dex/releases/download/v1.0.1/Dex-Setup.exe'
+          check 'https://github.com/danielcodemoz/dex/releases/download/v1.0.1/Dex-Setup.exe' 'Dex-Setup.exe' '83899cb0598b743ea62b54d2668c7de324fb357fa2c5203afd43dab654ec9f76' '4501967'
+          page 'https://versa.danielpro.dev/windows.html' 'windows-TqJoNvA-.js?v=0110'
+          page 'https://versa.danielpro.dev/assets/logo-light-BUHcFZzH.js?v=0110' '0.1.10'
+          page 'https://versa.danielpro.dev/assets/windows-TqJoNvA-.js?v=0110' 'ebb0f566fc20a829aa6870334a4984d6b16d6b2dcdc4a1123353b1c4a66e0be9'
+          check 'https://github.com/danielcodemoz/versa/releases/download/v0.1.10/Versa-Setup-0.1.10.exe' 'Versa-Setup-0.1.10.exe' 'ebb0f566fc20a829aa6870334a4984d6b16d6b2dcdc4a1123353b1c4a66e0be9' '8005168'
+          check 'https://github.com/danielcodemoz/versa/releases/download/v0.1.10/Versa-0.1.10-x64.msi' 'Versa-0.1.10-x64.msi' '1906bb009305fdf606f9bd673c2ac664b7af5db84f19498dce8a864e49f1e825' '9125888'

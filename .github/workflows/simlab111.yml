@@ -1,0 +1,32 @@
+name: Conferir downloads simlab111
+on:
+  push:
+    branches: [codex/check-public-simlab111]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir publicação por HTTPS
+        run: |
+          set -euo pipefail
+          check() {
+            url="$1"; file="$2"; hash="$3"; length="$4"
+            curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$url" -o "$file"
+            test "$(wc -c < "$file")" = "$length"
+            echo "$hash  $file" | sha256sum -c -
+          }
+          page() {
+            for i in {1..14}; do
+              if curl --retry 1 -fsSL "$1" -o live && grep -Fq "$2" live; then echo "OK $1 $2"; return 0; fi
+              sleep 12
+            done
+            echo "Out of date $1 $2"; return 1
+          }
+          page 'https://simlab.danielpro.dev/' 'simlab-atlas-v2.js?v=111'
+          page 'https://simlab.danielpro.dev/assets/simlab-atlas-v2.js?v=111' 'SimLab-1.1.1-setup.exe'
+          check 'https://simlab.danielpro.dev/packages/SimLab-1.1.1-setup.exe' 'SimLab-1.1.1-setup.exe' '26c75d207bd2bcd65d125c68df9efac0570ecf6eb4748dc8fdf2396768724f09' '86588070'
+          check 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.1/SimLab-1.1.1-portable.exe' 'SimLab-1.1.1-portable.exe' '60c54ebb895c7c7de52ec4c11d696aa3861a279c8cd827d8f3179487634f6b77' '86384311'
+          check 'https://github.com/danielcodemoz/simlab-site/releases/download/v1.1.1/SimLab-1.1.1.AppImage' 'SimLab-1.1.1.AppImage' 'befb1194b11bcdc05233e200b4ec6807b5fc820d8c466eccca6189bb5caaee06' '91568769'
